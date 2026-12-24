@@ -3,86 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mantra-X — Download for Windows</title>
-<meta name="description" content="Mantra-X is a hybrid email phishing detection system combining supervised machine learning with LLM analysis and VirusTotal threat intelligence.">
+<title>Mantra-X — Hybrid Email Phishing Detection for Windows, Linux & macOS</title>
+<meta name="description" content="Mantra-X combines a supervised ML baseline, LLM analysis and VirusTotal threat intelligence into one plain-English phishing verdict with a 0–100 risk score.">
+<link rel="icon" href="icon.png">
 <style>
-  :root{--bg:#0f172a;--card:#111c33;--line:#1e2a45;--teal:#2dd4bf;--text:#e2e8f0;--muted:#94a3b8}
-  *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#134e4a33,transparent),var(--bg);color:var(--text)}
-  main{max-width:920px;margin:0 auto;padding:64px 24px 80px;text-align:center}
-  .logo{width:96px;height:96px;margin:0 auto 20px;display:block}
-  h1{font-size:44px;margin:0 0 8px;letter-spacing:-.5px} h1 span{color:var(--teal)}
-  .sub{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 28px;line-height:1.6}
-  .btn{display:inline-block;background:var(--teal);color:#04201c;font-weight:700;font-size:18px;padding:16px 34px;border-radius:12px;text-decoration:none;box-shadow:0 8px 30px #2dd4bf44}
-  .btn:hover{filter:brightness(1.08)} .btn small{display:block;font-weight:400;font-size:12px;opacity:.75;margin-top:2px}
-  .meta{color:var(--muted);font-size:13px;margin-top:12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:48px 0;text-align:left}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .card h3{margin:0 0 8px;font-size:16px} .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-  .steps{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;text-align:left;margin-bottom:40px}
-  .steps h2{margin:0 0 14px;font-size:20px} .steps ol{color:var(--muted);line-height:1.9;margin:0;padding-left:20px}
-  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--teal);word-break:break-all}
-  a.src{color:var(--teal)} footer{color:var(--muted);font-size:13px}
+  :root{--bg:#0f172a;--card:#111c33cc;--line:#1e2a45;--teal:#2dd4bf;--teal2:#22d3ee;--text:#e2e8f0;--muted:#94a3b8;--red:#fb7185}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+  /* animated backdrop: moving grid + drifting glows */
+  .bg{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 480px at 15% -5%,#2dd4bf26,transparent 60%),
+    radial-gradient(800px 420px at 85% 10%,#22d3ee1f,transparent 60%),
+    var(--bg)}
+  .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+    background-size:44px 44px;animation:gridmove 14s linear infinite;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+  @keyframes gridmove{to{background-position:0 44px,44px 0}}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 11s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+  main{max-width:1040px;margin:0 auto;padding:56px 24px 90px}
+  .hero{text-align:center;position:relative}
+  .logo{width:110px;height:110px;border-radius:26px;box-shadow:0 0 0 1px #2dd4bf55,0 18px 50px #2dd4bf33;animation:bob 4.5s ease-in-out infinite, logoin .9s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes logoin{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+  h1{font-size:56px;margin:14px 0 6px;letter-spacing:-1px;animation:logoin .9s .08s cubic-bezier(.2,.9,.3,1.2) both}
+  h1 .grad{background:linear-gradient(92deg,var(--teal),var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:var(--teal);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 14px}
+  .sub{color:var(--muted);font-size:18px;max-width:680px;margin:0 auto 26px;line-height:1.65}
+  .fade-up{animation:logoin .8s both}
+  .btn{display:inline-block;background:linear-gradient(92deg,var(--teal),var(--teal2));color:#04201c;font-weight:700;font-size:18px;padding:16px 36px;border-radius:14px;text-decoration:none;box-shadow:0 10px 34px #2dd4bf44;transition:transform .18s,box-shadow .18s;animation:pulseGlow 2.6s ease-in-out infinite}
+  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 44px #2dd4bf66}
+  .btn small{display:block;font-weight:400;font-size:12px;opacity:.75;margin-top:2px}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 10px 34px #2dd4bf40}50%{box-shadow:0 10px 44px #22d3ee66}}
   .os-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-  .os-btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:15px;padding:12px 22px;border-radius:10px;text-decoration:none}
-  .os-btn:hover{border-color:var(--teal)} .os-btn small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
-  .os-btn.recommended{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 6px 22px #2dd4bf33}
+  .os-btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;text-decoration:none;transition:.18s}
+  .os-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
+  .os-btn small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+  .os-btn.recommended{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 8px 26px #2dd4bf33}
   .os-btn.recommended::after{content:" · your system";color:var(--teal);font-size:11px}
-  @media (max-width:900px){ main{padding:44px 20px 64px} h1{font-size:36px} .sub{font-size:16px} }
+  .meta{color:var(--muted);font-size:13px;margin-top:14px}
+  a.src{color:var(--teal)}
+  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--teal);word-break:break-all}
+  /* live scan demo */
+  .demo{margin:52px auto 0;max-width:760px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(8px);box-shadow:0 24px 60px #00000055}
+  .demo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .demo-head h2{margin:0;font-size:17px}
+  .scan-pill{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:4px 12px;animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+  .mail{position:relative;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#0b122099;overflow:hidden;font-size:14px;color:var(--muted);line-height:1.65}
+  .mail b{color:var(--text)} .mail .bad{color:var(--red);font-weight:700}
+  .scannerline{position:absolute;left:0;right:0;height:56px;top:-60px;pointer-events:none;
+    background:linear-gradient(180deg,transparent,#2dd4bf22 55%,#2dd4bf88 92%,transparent);border-bottom:2px solid var(--teal);
+    animation:scan 3.4s ease-in-out infinite}
+  @keyframes scan{0%{top:-60px}55%{top:100%}100%{top:100%}}
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .layer{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b122099}
+  .layer h3{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:600}
+  .layer .verdict{font-size:17px;font-weight:800;color:var(--red)}
+  .bar{height:8px;border-radius:99px;background:#1e2a45;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fb7185,#f43f5e);transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+  .layer p{margin:8px 0 0;font-size:12px;color:var(--muted)}
+  .meter{margin-top:18px}
+  .meter-row{display:flex;justify-content:space-between;align-items:baseline}
+  .meter .risk{font-size:34px;font-weight:800;color:var(--red)}
+  .meter .risk small{font-size:13px;color:var(--muted);font-weight:600}
+  .meter-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#2dd4bf,#facc15 55%,#fb7185);opacity:.9;position:relative;margin-top:8px}
+  .meter-needle{position:absolute;top:-5px;width:4px;height:22px;border-radius:4px;background:#fff;box-shadow:0 0 10px #fff;left:2%;transition:left 1.4s cubic-bezier(.2,.8,.3,1)}
+  .verdict-line{margin-top:14px;font-size:15px;color:var(--text)}
+  .verdict-line b{color:var(--red)}
+  /* sections */
+  section{margin-top:64px}
+  h2.sec{font-size:28px;margin:0 0 8px;text-align:center}
+  .sec-sub{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 28px;line-height:1.6}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;text-align:left}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.2s}
+  .card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 16px 40px #2dd4bf22}
+  .card .ico{font-size:26px} .card h3{margin:10px 0 8px;font-size:16px} .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;text-align:center}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 14px}
+  .flow .arrow{align-self:center;color:var(--teal);font-size:26px;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  .flow h3{margin:8px 0 6px;font-size:15px} .flow p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 10px}
+  .stat .num{font-size:32px;font-weight:800;color:var(--teal)}
+  .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:left}
+  .steps ol{color:var(--muted);line-height:2;margin:0;padding-left:20px}
+  .steps b{color:var(--text)}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:56px}
+  @media (max-width:900px){ main{padding:44px 20px 64px} h1{font-size:40px} .stats{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:640px){
-    main{padding:32px 16px 56px} h1{font-size:30px} .logo{width:72px;height:72px}
-    .btn{display:block;width:100%;text-align:center} .os-row{flex-direction:column}
-    .os-btn{display:block;text-align:center} .grid{grid-template-columns:1fr;margin:32px 0}
-    .steps{padding:20px} .steps ol{line-height:1.7}
+    main{padding:32px 16px 56px} h1{font-size:32px} .logo{width:80px;height:80px} .sub{font-size:16px}
+    .btn{display:block;width:100%;text-align:center} .os-row{flex-direction:column} .os-btn{display:block;text-align:center}
+    .layers{grid-template-columns:1fr} .flow{grid-template-columns:1fr} .flow .arrow{transform:rotate(90deg)}
+    @keyframes nudge{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(6px)}}
+    .demo{padding:18px} .steps{padding:20px}
   }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
 </style>
 </head>
 <body>
+<div class="bg"></div><div class="grid-bg"></div>
 <main>
-  <img class="logo" src="icon.png" alt="Mantra-X shield logo">
-  <h1>Mantra<span>-X</span></h1>
-  <p class="sub">Hybrid email phishing detection for SME staff — a supervised ML baseline,
-  LLM analysis, and VirusTotal threat intelligence combined into one plain-English verdict
-  with a 0–100 risk score. Includes a read-only Gmail mailbox monitor.</p>
+  <div class="hero">
+    <div class="orb" style="width:220px;height:220px;background:#2dd4bf;left:8%;top:-40px"></div>
+    <div class="orb" style="width:180px;height:180px;background:#22d3ee;right:6%;top:120px;animation-delay:-4s"></div>
+    <img class="logo" src="icon.png" alt="Mantra-X shield logo">
+    <h1>Mantra<span class="grad">-X</span></h1>
+    <p class="tagline">Hybrid Phishing Detection</p>
+    <p class="sub">Paste a suspicious email. Three independent layers — a supervised ML baseline, an LLM analyst, and VirusTotal threat intelligence — fuse into one plain-English verdict with a 0–100 risk score, built for non-technical SME staff.</p>
 
-  <a class="btn" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>
-    Download for Windows
-    <small>Mantra-X-Setup-1.0.1.exe · Windows 10/11 · x64</small>
-  </a>
-  <div class="os-row">
-    <a class="os-btn" data-os="windows" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>Windows<small>.exe installer · x64</small></a>
-    <a class="os-btn" data-os="linux" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb" download>Linux<small>.deb package · x64</small></a>
-    <a class="os-btn" data-os="macos" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-macos.dmg" download>macOS<small>.dmg · Apple Silicon/Intel</small></a>
-  </div>
-  <p class="meta">Free download · No Python required — everything is bundled · Source code on
-    <a class="src" href="https://github.com/Bag-5/Mantra-X">GitHub</a></p>
-  <script>
-    (function () {
-      var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
-      var os = /Win/i.test(ua) ? "windows" : (/Mac|Macintosh/i.test(ua) ? "macos" : (/Linux|X11/i.test(ua) ? "linux" : ""));
-      if (os) {
-        var btn = document.querySelector('.os-btn[data-os="' + os + '"]');
-        if (btn) btn.classList.add("recommended");
-      }
-    })();
-  </script>
-
-  <div class="grid">
-    <div class="card"><h3>🤖 Three-layer analysis</h3><p>TF-IDF + Logistic Regression scores the email, an LLM explains the verdict and red flags in plain English, and VirusTotal checks every link domain.</p></div>
-    <div class="card"><h3>📬 Mailbox monitor</h3><p>Connect staff Gmail inboxes read-only. New mail is triaged locally and only suspicious messages use the AI/VirusTotal layers, saving quota.</p></div>
-    <div class="card"><h3>🔒 Private by design</h3><p>Runs as a local Windows service on your PC. Your API keys stay in <code>%ProgramData%\Mantra-X\.env</code> — never bundled with the installer.</p></div>
+    <a class="btn" id="mainDownload" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>
+      Download for your system
+      <small id="mainDownloadSub">Mantra-X-Setup-1.0.1.exe · Windows 10/11 · x64</small>
+    </a>
+    <div class="os-row">
+      <a class="os-btn" data-os="windows" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>🪟 Windows<small>.exe installer · x64</small></a>
+      <a class="os-btn" data-os="linux" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb" download>🐧 Linux<small>.deb package · x64</small></a>
+      <a class="os-btn" data-os="macos" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-macos.dmg" download>🍎 macOS<small>.dmg · Apple Silicon/Intel</small></a>
+    </div>
+    <p class="meta">Free download · No Python required — everything is bundled · Source code on <a class="src" href="https://github.com/Bag-5/Mantra-X">GitHub</a></p>
   </div>
 
-  <section class="steps">
-    <h2>After installing</h2>
-    <ol>
-      <li>Approve the Windows prompt — the <b>MantraXApi</b> service installs and starts automatically.</li>
-      <li>Open <code>%ProgramData%\Mantra-X\.env</code> and add your keys: <code>OPENROUTER_API_KEY</code>, <code>VIRUSTOTAL_API_KEY</code> (and Google OAuth keys only if you want the Gmail monitor).</li>
-      <li>Restart the service: <code>Restart-Service MantraXApi</code> in an elevated PowerShell.</li>
-      <li>Launch <b>Mantra-X</b> from the Start menu — or open <code>http://localhost:8123</code> in your browser.</li>
-    </ol>
+  <div class="demo reveal" id="demo">
+    <div class="demo-head"><h2>🔎 Live scan demo</h2><span class="scan-pill">SCANNING</span></div>
+    <div class="mail">
+      <div class="scannerline"></div>
+      <b>From:</b> security@paypa1-secure.example.com &nbsp;·&nbsp; <b>Subject:</b> ⚠️ URGENT: Verify your account now!<br>
+      Dear customer, your account will be <span class="bad">suspended within 24 hours</span>. Click immediately to verify:
+      <span class="bad">http://paypa1-login.example.com/verify</span>
+    </div>
+    <div class="layers">
+      <div class="layer"><h3>ML baseline</h3><div class="verdict" data-count="98" data-suffix="% phishing">0% phishing</div><div class="bar"><i data-w="98"></i></div><p>TF-IDF + Logistic Regression</p></div>
+      <div class="layer"><h3>AI analysis</h3><div class="verdict" data-count="96" data-suffix=" / 100 risk">0 / 100 risk</div><div class="bar"><i data-w="96"></i></div><p>LLM red-flag explanation</p></div>
+      <div class="layer"><h3>VirusTotal</h3><div class="verdict" data-count="1" data-suffix=" domain flagged">0 domains flagged</div><div class="bar"><i data-w="100"></i></div><p>Link & sender reputation</p></div>
+    </div>
+    <div class="meter">
+      <div class="meter-row"><span style="color:var(--muted);font-size:13px;font-weight:600">FUSED RISK SCORE</span><span class="risk"><span id="riskNum">0</span><small> / 100</small></span></div>
+      <div class="meter-track"><div class="meter-needle" id="needle"></div></div>
+      <p class="verdict-line">Verdict: <b>PHISHING</b> — sender domain imitates PayPal, urgency threats, and a lookalike login link. Recommended action: <b>do not click</b>; report and delete.</p>
+    </div>
+  </div>
+
+  <section class="reveal">
+    <h2 class="sec">How Mantra-X thinks</h2>
+    <p class="sec-sub">Fast local checks first; expensive AI and threat-intel layers only where they matter.</p>
+    <div class="flow">
+      <div class="step"><div style="font-size:24px">🧠</div><h3>1 · ML baseline</h3><p>TF-IDF + Logistic Regression trained on 43,277 labelled emails scores every message in milliseconds.</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div style="font-size:24px">🤖</div><h3>2 · LLM analyst</h3><p>An AI model explains the verdict, extracts red flags in plain English, and recommends an action.</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div style="font-size:24px">🛡️</div><h3>3 · Threat intel</h3><p>VirusTotal reputation for every link, sender, and reply-to domain boosts the final score.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sec">The mailbox monitor</h2>
+    <p class="sec-sub">Connect staff Gmail inboxes with read-only OAuth. Mantra-X triages new mail locally and only spends AI/VirusTotal quota on the suspicious ones — results stream into a monitored-inbox dashboard.</p>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="43277" data-format="comma">0</div><p>labelled emails in training data</p></div>
+      <div class="stat"><div class="num" data-count="98.8" data-suffix="%" data-decimals="1">0%</div><p>ML baseline accuracy</p></div>
+      <div class="stat"><div class="num" data-count="3" data-suffix=" layers">0</div><p>independent detection layers</p></div>
+      <div class="stat"><div class="num" data-count="0" data-prefix="">0</div><p>mail ever sent, deleted, or modified</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sec">Built for real staff, on real desktops</h2>
+    <p class="sec-sub">A local Windows service (systemd on Linux, launchd on macOS) plus a tray desktop app — keys never leave your machine except to the AI/threat-intel providers you configure.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⚡</div><h3>Instant local triage</h3><p>Rules + ML score every message locally; AI and VirusTotal only engage on suspicious mail, saving free-tier quota.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Private by design</h3><p>Read-only Gmail access, encrypted refresh tokens, and your API keys live only in <code>%ProgramData%\Mantra-X\.env</code> — edit them anytime in the in-app Settings tab.</p></div>
+      <div class="card"><div class="ico">🎛️</div><h3>One score, plain English</h3><p>Every verdict ships with the red flags found, why they matter, and exactly what the user should do next.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sec">Installing takes a minute</h2>
+    <p class="sec-sub">No Python, no pip, no terminal gymnastics — everything is bundled.</p>
+    <div class="steps">
+      <ol>
+        <li><b>Download</b> the installer for your system above and run it (approve the Windows/UAC or admin prompt so the service can register).</li>
+        <li><b>Add your keys</b> in the app's new <b>Settings</b> tab — OpenRouter (AI), VirusTotal (threat intel), and Google OAuth only if you want the mailbox monitor. They apply immediately.</li>
+        <li><b>Launch Mantra-X</b> from the Start menu / dock / app grid — or open <code>http://localhost:8123</code> in your browser.</li>
+      </ol>
+    </div>
   </section>
 
   <footer>Mantra-X · Hybrid ML + LLM phishing detection · <a class="src" href="https://github.com/Bag-5/Mantra-X">github.com/Bag-5/Mantra-X</a></footer>
 </main>
+<script>
+(function () {
+  // OS detection: highlight + retarget the main button
+  var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
+  var os = /Win/i.test(ua) ? "windows" : (/Mac|Macintosh/i.test(ua) ? "macos" : (/Linux|X11/i.test(ua) ? "linux" : ""));
+  var assets = {
+    windows: ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe", "Download for Windows", "Mantra-X-Setup-1.0.1.exe · Windows 10/11 · x64"],
+    linux:   ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb", "Download for Linux", "Mantra-X-1.0.1-linux-x64.deb · Debian/Ubuntu · x64"],
+    macos:   ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-macos.dmg", "Download for macOS", "Mantra-X-1.0.1-macos.dmg · Apple Silicon/Intel"]
+  };
+  if (os && assets[os]) {
+    document.querySelectorAll('.os-btn[data-os="' + os + '"]').forEach(function (b) { b.classList.add("recommended"); });
+    var main = document.getElementById("mainDownload");
+    main.href = assets[os][0];
+    main.childNodes[0].textContent = assets[os][1] + " ";
+    document.getElementById("mainDownloadSub").textContent = assets[os][2];
+  }
+
+  // Scroll reveal
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  // Animated counters + bars when the demo scrolls into view
+  function animateCount(el) {
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || "0", 10);
+    var suffix = el.dataset.suffix || "", comma = el.dataset.format === "comma", t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 1300, 1), eased = 1 - Math.pow(1 - p, 3), v = target * eased;
+      el.textContent = (comma ? Math.round(v).toLocaleString() : v.toFixed(dec)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var demoDone = false;
+  var dio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting || demoDone) return;
+      demoDone = true;
+      document.querySelectorAll("[data-count]").forEach(animateCount);
+      document.querySelectorAll(".bar i").forEach(function (b) { b.style.width = b.dataset.w + "%"; });
+      document.getElementById("needle").style.left = "97%";
+      var risk = document.getElementById("riskNum"), t0 = null;
+      (function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 1500, 1);
+        risk.textContent = Math.round(97 * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: 0.25 });
+  dio.observe(document.getElementById("demo"));
+})();
+</script>
 </body>
 </html>
