@@ -131,3 +131,110 @@ class Settings:
 
 
 settings = Settings()
+
+# ---------------------------------------------------------------------------
+# Runtime-editable settings (Settings tab in the UI)
+# Only allowlisted keys can be read/changed via /api/settings. Secret values
+# are never returned by the API - only whether one is set.
+# ---------------------------------------------------------------------------
+
+ENV_FILE: Path = DATA_DIR / ".env" if (DATA_DIR / ".env").exists() or getattr(sys, "frozen", False) else BASE_DIR / ".env"
+
+# key -> (settings attribute, kind)  kind: str | int | float | bool
+EDITABLE_ENV: dict[str, tuple[str, str]] = {
+    "OPENROUTER_API_KEY": ("openrouter_api_key", "str"),
+    "OPENROUTER_MODEL_PRIMARY": ("openrouter_model_primary", "str"),
+    "OPENROUTER_MODEL_FALLBACK": ("openrouter_model_fallback", "str"),
+    "OPENROUTER_MODEL_TERTIARY": ("openrouter_model_tertiary", "str"),
+    "VIRUSTOTAL_API_KEY": ("virustotal_api_key", "str"),
+    "GOOGLE_CLIENT_ID": ("google_client_id", "str"),
+    "GOOGLE_CLIENT_SECRET": ("google_client_secret", "str"),
+    "GOOGLE_REDIRECT_URI": ("google_redirect_uri", "str"),
+    "APP_PUBLIC_URL": ("app_public_url", "str"),
+    "TOKEN_ENCRYPTION_KEY": ("token_encryption_key", "str"),
+    "GMAIL_POLL_ENABLED": ("gmail_poll_enabled", "bool"),
+    "GMAIL_POLL_INTERVAL_SECONDS": ("gmail_poll_interval_seconds", "int"),
+    "GMAIL_INITIAL_LOOKBACK_DAYS": ("gmail_initial_lookback_days", "int"),
+    "GMAIL_MAX_MESSAGES_PER_SCAN": ("gmail_max_messages_per_scan", "int"),
+    "GMAIL_AI_ML_THRESHOLD": ("gmail_ai_ml_threshold", "float"),
+}
+SECRET_ENV_KEYS = {"OPENROUTER_API_KEY", "VIRUSTOTAL_API_KEY", "GOOGLE_CLIENT_SECRET", "TOKEN_ENCRYPTION_KEY"}
+
+
+def _coerce(kind: str, value: str):
+    if kind == "int":
+        return int(value)
+    if kind == "float":
+        return float(value)
+    if kind == "bool":
+        return value.strip().lower() in ("1", "true", "yes", "on")
+    return value.strip()
+
+
+def env_settings_view() -> list[dict]:
+    """Public view of editable settings. Secret values are never included."""
+    view = []
+    for key, (attr, kind) in EDITABLE_ENV.items():
+        current = getattr(settings, attr)
+        item: dict = {
+            "key": key,
+            "kind": kind,
+            "secret": key in SECRET_ENV_KEYS,
+            "configured": bool(current) and str(current).lower() not in ("", "0", "false"),
+        }
+        if key not in SECRET_ENV_KEYS:
+            item["value"] = current if isinstance(current, str) else str(current).lower() if isinstance(current, bool) else current
+        view.append(item)
+    return view
+
+
+def update_env_settings(updates: dict[str, str]) -> dict:
+    """Persist allowlisted updates to .env and apply them to the live settings.
+
+    Values are validated/coerced first; the .env file is rewritten atomically
+    (temp file + rename). Returns {key: error} for rejected keys, empty if all
+    applied. Empty string clears a key.
+    """
+    errors: dict[str, str] = {}
+    coerced: dict[str, object] = {}
+    for key, raw in updates.items():
+        if key not in EDITABLE_ENV:
+            errors[key] = "not an editable setting"
+            continue
+        if "\n" in raw or "\r" in raw:
+            errors[key] = "value contains a line break"
+            continue
+        attr, kind = EDITABLE_ENV[key]
+        try:
+            coerced[key] = _coerce(kind, raw) if raw.strip() != "" else ("" if kind == "str" else _coerce(kind, "0"))
+        except (ValueError, TypeError):
+            errors[key] = f"invalid {kind} value"
+    if errors:
+        return errors
+
+    # Rewrite .env preserving unrelated lines/comments.
+    existing = ENV_FILE.read_text(encoding="utf-8").splitlines() if ENV_FILE.exists() else []
+    seen: set[str] = set()
+    out: list[str] = []
+    for line in existing:
+        stripped = line.strip()
+        key = stripped.split("=", 1)[0].strip() if "=" in stripped and not stripped.startswith("#") else None
+        if key in coerced:
+            out.append(f"{key}={updates[key].strip()}")
+            seen.add(key)
+        else:
+            out.append(line)
+    for key in coerced:
+        if key not in seen:
+            out.append(f"{key}={updates[key].strip()}")
+
+    ENV_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ENV_FILE.with_suffix(".env.next")
+    tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
+    tmp.replace(ENV_FILE)
+
+    # Apply live so API keys/models take effect without a service restart.
+    for key, value in coerced.items():
+        attr, _kind = EDITABLE_ENV[key]
+        object.__setattr__(settings, attr, value)
+    return {}

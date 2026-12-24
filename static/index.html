@@ -64,6 +64,10 @@
         <span>Mailbox monitor</span>
         <span class="tab-badge hidden" id="monitorBadge" title="Flagged monitored e-mails">0</span>
       </button>
+      <button class="tab" id="tabSettings" data-tab="settings" role="tab" aria-selected="false" aria-controls="viewSettings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
     </div>
   </nav>
 
@@ -198,6 +202,29 @@
           </div>
         </div>
         <div id="scannedList" class="scanned-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="viewSettings" class="view hidden" role="tabpanel" aria-labelledby="tabSettings">
+    <div class="monitor-wrap">
+      <section class="panel monitor-panel" aria-label="Application settings">
+        <div class="panel-head monitor-head">
+          <div>
+            <h2>Settings</h2>
+            <p class="panel-sub">API keys and configuration, stored in <code id="envFilePath">.env</code>. Secrets are never shown back — a saved key appears as “saved”. Leave a field blank to keep its current value; type <code>-</code> to clear a key. Changes apply immediately.</p>
+          </div>
+        </div>
+        <form id="settingsForm">
+          <div id="settingsFields" class="settings-fields">
+            <div class="monitor-empty"><p>Loading settings…</p></div>
+          </div>
+          <div class="settings-actions">
+            <button id="saveSettingsBtn" class="btn primary" type="submit">Save settings</button>
+            <span id="settingsStatus" class="settings-status" role="status"></span>
+          </div>
+        </form>
+        <p class="fineprint monitor-fineprint">Mantra-X binds to 127.0.0.1 (this PC only). Keys are written to the same <code>.env</code> file the service reads at startup, so they also survive a restart.</p>
       </section>
     </div>
   </div>

@@ -406,35 +406,92 @@
 
   // ---------- tabs (Manual check / Mailbox monitor) ----------
   function setTab(tab, { updateUrl = true } = {}) {
-    const next = tab === "monitor" ? "monitor" : "manual";
+    const next = tab === "monitor" || tab === "settings" ? tab : "manual";
     state.tab = next;
-    const manual = next === "manual";
-    $("viewManual").classList.toggle("hidden", !manual);
-    $("viewMonitor").classList.toggle("hidden", manual);
-    $("tabManual").setAttribute("aria-selected", String(manual));
-    $("tabMonitor").setAttribute("aria-selected", String(!manual));
+    $("viewManual").classList.toggle("hidden", next !== "manual");
+    $("viewMonitor").classList.toggle("hidden", next !== "monitor");
+    $("viewSettings").classList.toggle("hidden", next !== "settings");
+    $("tabManual").setAttribute("aria-selected", String(next === "manual"));
+    $("tabMonitor").setAttribute("aria-selected", String(next === "monitor"));
+    $("tabSettings").setAttribute("aria-selected", String(next === "settings"));
     if (updateUrl) {
       const params = new URLSearchParams(window.location.search);
       params.delete("connected");
       params.delete("error");
-      if (manual) params.delete("tab"); else params.set("tab", "monitor");
+      if (next === "manual") params.delete("tab"); else params.set("tab", next);
       const query = params.toString();
-      const hash = manual ? window.location.hash : "";
+      const hash = next === "manual" ? window.location.hash : "";
       try {
         window.history.replaceState(null, "", window.location.pathname + (query ? `?${query}` : "") + hash);
       } catch (_) { /* ignore */ }
     }
-    if (manual) {
-      stopMonitorPolling();
-    } else {
+    if (next === "monitor") {
       loadMonitor();
       startMonitorPolling();
+    } else {
+      stopMonitorPolling();
+    }
+    if (next === "settings") loadSettings();
+  }
+
+  // ---------- settings (env keys) ----------
+  let settingsLoaded = false;
+  async function loadSettings() {
+    if (settingsLoaded) return;
+    try {
+      const res = await fetch("/api/settings");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      settingsLoaded = true;
+      $("envFilePath").textContent = data.env_file;
+      renderSettings(data.settings);
+    } catch (err) {
+      $("settingsFields").innerHTML = `<div class="monitor-empty"><p>Could not load settings: ${err.message}</p></div>`;
+    }
+  }
+
+  function renderSettings(items) {
+    $("settingsFields").innerHTML = items.map((s) => {
+      const stateLabel = s.configured ? "saved" : "not set";
+      const input = s.kind === "bool"
+        ? `<select id="set-${s.key}" data-key="${s.key}"><option value="true" ${s.value === true || s.value === "true" ? "selected" : ""}>Enabled</option><option value="false" ${s.value === false || s.value === "false" ? "selected" : ""}>Disabled</option></select>`
+        : `<input id="set-${s.key}" data-key="${s.key}" type="${s.secret ? "password" : (s.kind === "int" || s.kind === "float" ? "number" : "text")}"
+             ${s.kind === "float" ? 'step="any"' : ""} autocomplete="off" spellcheck="false"
+             placeholder="${s.secret ? (s.configured ? "•••• saved — blank keeps it, - clears it" : "not set") : ""}" ${s.secret ? "" : `value="${s.value ?? ""}"`}>`;
+      return `<label class="settings-field"><span class="settings-label">${s.key} <i class="settings-state ${s.configured ? "on" : ""}">${stateLabel}</i></span>${input}</label>`;
+    }).join("");
+  }
+
+  async function saveSettings(ev) {
+    ev.preventDefault();
+    const values = {};
+    document.querySelectorAll("#settingsFields [data-key]").forEach((el) => {
+      const v = el.value.trim();
+      if (v !== "") values[el.dataset.key] = v;
+    });
+    const status = $("settingsStatus");
+    status.textContent = "Saving…";
+    try {
+      const res = await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ values }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || res.status));
+      settingsLoaded = false;
+      renderSettings(data.settings);
+      settingsLoaded = true;
+      status.textContent = `Saved ${data.saved.length} key(s) — applied immediately.`;
+      showToast("Settings saved and applied.", "success");
+      loadStatus();
+    } catch (err) {
+      status.textContent = `Save failed: ${err.message}`;
+      showToast(`Could not save settings: ${err.message}`, "error");
     }
   }
 
   function initTabs() {
     $("tabManual").addEventListener("click", () => setTab("manual"));
     $("tabMonitor").addEventListener("click", () => setTab("monitor"));
+    $("tabSettings").addEventListener("click", () => setTab("settings"));
+    $("settingsForm").addEventListener("submit", saveSettings);
     const params = new URLSearchParams(window.location.search);
     const err = params.get("error");
     const connected = params.get("connected");

@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import db, google_oauth, ml_baseline, pipeline, scanner, threat_intel
-from .config import settings
+from .config import ENV_FILE, env_settings_view, settings, update_env_settings
 from .samples import SAMPLES
 from .schemas import (
     AnalysisResult,
@@ -84,6 +84,33 @@ async def health() -> dict[str, Any]:
             "poll_interval_seconds": settings.gmail_poll_interval_seconds,
         },
     }
+
+
+@app.get("/api/settings")
+async def get_settings() -> dict[str, Any]:
+    """Editable configuration for the Settings tab. Secrets are never returned."""
+    return {"env_file": str(ENV_FILE), "settings": env_settings_view()}
+
+
+@app.post("/api/settings")
+async def save_settings(payload: dict[str, Any]) -> dict[str, Any]:
+    """Update allowlisted .env keys; blank meaning handled client-side.
+
+    A value of "-" clears that key. Empty strings are ignored (keep current).
+    """
+    values = payload.get("values") or {}
+    if not isinstance(values, dict):
+        raise HTTPException(status_code=422, detail="Expected {\"values\": {...}}.")
+    updates: dict[str, str] = {}
+    for key, value in values.items():
+        text = "" if value is None else str(value).strip()
+        if text == "":
+            continue
+        updates[str(key)] = "" if text == "-" else text
+    errors = update_env_settings(updates)
+    if errors:
+        raise HTTPException(status_code=422, detail=errors)
+    return {"saved": sorted(updates), "settings": env_settings_view(), "env_file": str(ENV_FILE)}
 
 
 @app.get("/api/samples")
