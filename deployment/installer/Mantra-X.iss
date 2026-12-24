@@ -50,6 +50,7 @@ Source: "{#RepoRoot}\deployment\windows\install-services.ps1"; DestDir: "{app}\d
 Source: "{#RepoRoot}\deployment\windows\uninstall-services.ps1"; DestDir: "{app}\deployment\windows"; Flags: ignoreversion
 Source: "{#RepoRoot}\deployment\windows\tools\nssm.exe"; DestDir: "{app}\deployment\windows\tools"; Flags: ignoreversion
 Source: "{#RepoRoot}\deployment\README-SETUP.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#RepoRoot}\.env.example"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\Mantra-X"; Filename: "{app}\{#MyAppExeName}"

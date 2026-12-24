@@ -38,7 +38,12 @@ New-Item -ItemType Directory -Force $logDir, (Join-Path $dataDir "data") | Out-N
 
 $envFile = Join-Path $dataDir ".env"
 if (-not (Test-Path $envFile)) {
-    Copy-Item (Join-Path $BaseDir ".env.example") $envFile
+    $template = @(
+        (Join-Path $BaseDir ".env.example"),
+        (Join-Path $BaseDir "backend\.env.example")
+    ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $template) { throw "No .env.example template found under $BaseDir - cannot create $envFile." }
+    Copy-Item $template $envFile
     Write-Host "Created template config at $envFile - fill in your API keys, then restart the service."
 }
 
