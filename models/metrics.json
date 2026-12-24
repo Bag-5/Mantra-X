@@ -1,0 +1,126 @@
+{
+  "trained_at": "2026-12-22T18:03:50Z",
+  "dataset": {
+    "total_rows": 43277,
+    "phishing": 20996,
+    "legitimate": 22281,
+    "train_size": 34621,
+    "test_size": 8656,
+    "split": "80/20 stratified, random_state=42",
+    "max_chars": 6000,
+    "sources": [
+      {
+        "source": "Enron.csv",
+        "rows": 29767,
+        "phishing": 13976,
+        "legitimate": 15791
+      },
+      {
+        "source": "SpamAssasin.csv",
+        "rows": 5809,
+        "phishing": 1718,
+        "legitimate": 4091
+      },
+      {
+        "source": "Ling.csv",
+        "rows": 2859,
+        "phishing": 458,
+        "legitimate": 2401
+      },
+      {
+        "source": "Nazario.csv",
+        "rows": 1565,
+        "phishing": 1565,
+        "legitimate": 0
+      },
+      {
+        "source": "Nigerian_Fraud.csv",
+        "rows": 3332,
+        "phishing": 3332,
+        "legitimate": 0
+      }
+    ]
+  },
+  "models": {
+    "lr": {
+      "name": "TF-IDF + Logistic Regression",
+      "accuracy": 0.9881,
+      "precision": 0.9835,
+      "recall": 0.9921,
+      "f1": 0.9878,
+      "roc_auc": 0.9989,
+      "confusion_matrix": {
+        "tn": 4387,
+        "fp": 70,
+        "fn": 33,
+        "tp": 4166
+      },
+      "predict_seconds": 15.68,
+      "train_seconds": 53.46
+    },
+    "nb": {
+      "name": "TF-IDF + Multinomial Naive Bayes",
+      "accuracy": 0.9824,
+      "precision": 0.9872,
+      "recall": 0.9764,
+      "f1": 0.9818,
+      "roc_auc": 0.9981,
+      "confusion_matrix": {
+        "tn": 4404,
+        "fp": 53,
+        "fn": 99,
+        "tp": 4100
+      },
+      "predict_seconds": 11.27,
+      "train_seconds": 47.39
+    }
+  },
+  "best_model": "TF-IDF + Logistic Regression",
+  "best_kind": "lr",
+  "top_features": {
+    "phishing": [
+      "2004",
+      "2005",
+      "account",
+      "email",
+      "remove",
+      "click",
+      "money",
+      "hello",
+      "mobile",
+      "life",
+      "online",
+      "meds",
+      "quality",
+      "bank",
+      "http",
+      "reply",
+      "viagra",
+      "site",
+      "investment",
+      "utf"
+    ],
+    "legitimate": [
+      "enron",
+      "vince",
+      "thanks",
+      "2002",
+      "louise",
+      "wrote",
+      "attached",
+      "2001",
+      "edu",
+      "language",
+      "questions",
+      "university",
+      "713",
+      "linguistics",
+      "2000",
+      "dave",
+      "gas",
+      "doc",
+      "daren",
+      "energy"
+    ]
+  }
+}

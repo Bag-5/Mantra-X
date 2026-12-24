@@ -1,0 +1,9 @@
+# Mantra-X runtime dependencies
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+python-dotenv>=1.0
+scikit-learn>=1.5
+pandas>=2.2
+joblib>=1.4
+cryptography>=43

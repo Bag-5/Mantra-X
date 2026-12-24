@@ -1,0 +1,248 @@
+"""Mantra-X FastAPI application: routes, pipeline orchestration and static UI hosting."""
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+from typing import Any
+from urllib.parse import urlencode
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+
+from . import db, google_oauth, ml_baseline, pipeline, scanner, threat_intel
+from .config import settings
+from .samples import SAMPLES
+from .schemas import (
+    AnalysisResult,
+    AnalyzeRequest,
+    HistoryItem,
+    MailboxInfo,
+    ScannedItem,
+)
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger("mantra_x")
+
+APP_VERSION = "1.1.0"
+STATIC_DIR = settings.base_dir / "static"
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    db.init_db()
+    ml_baseline.load_model()
+    scanner.start_poll_loop()
+    logger.info(
+        "Mantra-X %s ready | AI models: %s | VirusTotal: %s | Gmail OAuth: %s",
+        APP_VERSION,
+        " -> ".join(settings.openrouter_model_chain),
+        "configured" if settings.virustotal_api_key else "not configured",
+        "configured" if google_oauth.is_configured() else "not configured",
+    )
+    yield
+    await scanner.stop_poll_loop()
+
+
+app = FastAPI(
+    title="Mantra-X",
+    description=(
+        "Hybrid e-mail phishing detection: supervised ML baseline + LLM analysis + "
+        "VirusTotal intel, with an optional Gmail monitor for staff inboxes."
+    ),
+    version=APP_VERSION,
+    lifespan=lifespan,
+)
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/", include_in_schema=False)
+async def index() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+# ---------------------------------------------------------------------------
+# Manual analysis
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/health")
+async def health() -> dict[str, Any]:
+    info = ml_baseline.model_info()
+    return {
+        "status": "ok",
+        "version": APP_VERSION,
+        "ml_model": info,
+        "ai": {
+            "configured": bool(settings.openrouter_api_key),
+            "models": settings.openrouter_model_chain,
+        },
+        "virustotal": {"configured": bool(settings.virustotal_api_key)},
+        "gmail": {
+            "configured": google_oauth.is_configured(),
+            "poll_enabled": settings.gmail_poll_enabled,
+            "poll_interval_seconds": settings.gmail_poll_interval_seconds,
+        },
+    }
+
+
+@app.get("/api/samples")
+async def samples() -> dict[str, Any]:
+    return {"samples": SAMPLES}
+
+
+@app.post("/api/analyze", response_model=AnalysisResult)
+async def analyze(req: AnalyzeRequest) -> AnalysisResult:
+    text = req.email_text.strip()
+    if not text:
+        raise HTTPException(status_code=422, detail="Email text is empty.")
+    payload = await pipeline.analyze_email_text(text, triage=False)
+    payload["id"] = db.save_analysis(payload)
+    return AnalysisResult.model_validate(payload)
+
+
+@app.get("/api/history", response_model=list[HistoryItem])
+async def history(limit: int = Query(default=30, ge=1, le=100)) -> list[HistoryItem]:
+    return [HistoryItem(**row) for row in db.list_analyses(limit=limit)]
+
+
+@app.get("/api/history/{analysis_id}", response_model=AnalysisResult)
+async def history_item(analysis_id: int) -> AnalysisResult:
+    row = db.get_analysis(analysis_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Analysis not found.")
+    return AnalysisResult.model_validate(row)
+
+
+@app.delete("/api/history/{analysis_id}")
+async def history_delete(analysis_id: int) -> dict[str, Any]:
+    if not db.delete_analysis(analysis_id):
+        raise HTTPException(status_code=404, detail="Analysis not found.")
+    return {"deleted": analysis_id}
+
+
+@app.delete("/api/history")
+async def history_clear() -> dict[str, Any]:
+    return {"deleted": db.clear_history()}
+
+
+@app.get("/api/stats")
+async def stats() -> dict[str, Any]:
+    return db.get_stats()
+
+
+# ---------------------------------------------------------------------------
+# Gmail OAuth connect flow
+# ---------------------------------------------------------------------------
+
+
+def _monitor_redirect(**params: str) -> RedirectResponse:
+    query = urlencode({"tab": "monitor", **params})
+    return RedirectResponse(f"{settings.app_public_url}/?{query}", status_code=302)
+
+
+@app.get("/auth/google/start", include_in_schema=False)
+async def google_start() -> RedirectResponse:
+    if not google_oauth.is_configured():
+        raise HTTPException(
+            status_code=503,
+            detail="Google OAuth is not configured. Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REDIRECT_URI to .env.",
+        )
+    return RedirectResponse(google_oauth.build_auth_url(), status_code=302)
+
+
+@app.get("/auth/google/callback", include_in_schema=False)
+async def google_callback(
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
+) -> RedirectResponse:
+    if error:
+        logger.info("Google OAuth was cancelled or denied: %s", error)
+        return _monitor_redirect(error="Google sign-in was cancelled. No mailbox was connected.")
+    if not code or not state or not google_oauth.consume_state(state):
+        return _monitor_redirect(
+            error="The Google sign-in link was invalid or expired. Please click Connect Gmail and try again."
+        )
+
+    try:
+        token = await google_oauth.exchange_code(code)
+        refresh_token = token.get("refresh_token")
+        if not refresh_token:
+            return _monitor_redirect(
+                error="Google did not return a refresh token. Remove Mantra-X from your Google account permissions and connect again."
+            )
+        info = await google_oauth.fetch_userinfo(token["access_token"])
+        email = str(info["email"]).strip().lower()
+        name = str(info.get("name") or "")
+        mailbox_id = db.upsert_mailbox(email, name, google_oauth.encrypt_token(refresh_token))
+    except google_oauth.GoogleAuthError as exc:
+        logger.warning("Google OAuth callback failed: %s", exc)
+        return _monitor_redirect(error=f"Could not connect the mailbox: {exc}")
+    except Exception:
+        logger.exception("Unexpected error during Google OAuth callback")
+        return _monitor_redirect(error="Unexpected error while connecting the mailbox. Check the server log and try again.")
+
+    started = scanner.start_scan(mailbox_id, reason="connect")
+    logger.info("Connected Gmail mailbox %s (id=%s), scan_started=%s", email, mailbox_id, started)
+    return _monitor_redirect(connected=email)
+
+
+# ---------------------------------------------------------------------------
+# Mailbox monitor API
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/mailboxes", response_model=list[MailboxInfo])
+async def mailboxes() -> list[MailboxInfo]:
+    items: list[MailboxInfo] = []
+    for mailbox in db.list_mailboxes():
+        progress = scanner.get_scan_state(mailbox["id"])
+        mailbox["scanning"] = bool(progress and progress.get("running"))
+        mailbox["progress"] = progress
+        items.append(MailboxInfo.model_validate(mailbox))
+    return items
+
+
+@app.post("/api/mailboxes/{mailbox_id}/scan")
+async def mailbox_scan(mailbox_id: int) -> dict[str, Any]:
+    if db.get_mailbox(mailbox_id) is None:
+        raise HTTPException(status_code=404, detail="Mailbox not found.")
+    started = scanner.start_scan(mailbox_id, reason="manual")
+    return {
+        "mailbox_id": mailbox_id,
+        "started": started,
+        "message": "Scan started." if started else "A scan is already running for this mailbox.",
+    }
+
+
+@app.delete("/api/mailboxes/{mailbox_id}")
+async def mailbox_delete(mailbox_id: int) -> dict[str, Any]:
+    if db.get_mailbox(mailbox_id) is None:
+        raise HTTPException(status_code=404, detail="Mailbox not found.")
+    scanner.cancel_scan(mailbox_id)
+    db.delete_mailbox(mailbox_id)
+    return {"deleted": mailbox_id}
+
+
+@app.get("/api/scanned", response_model=list[ScannedItem])
+async def scanned(
+    mailbox_id: int | None = Query(default=None),
+    verdict: str | None = Query(default=None),
+    limit: int = Query(default=100, ge=1, le=500),
+) -> list[ScannedItem]:
+    if verdict is not None and verdict not in ("phishing", "suspicious", "legitimate"):
+        raise HTTPException(status_code=422, detail="verdict must be phishing, suspicious or legitimate.")
+    rows = db.list_scanned(mailbox_id=mailbox_id, verdict=verdict, limit=limit)
+    return [ScannedItem(**row) for row in rows]
+
+
+@app.get("/api/scanned/{scanned_id}", response_model=AnalysisResult)
+async def scanned_detail(scanned_id: int) -> AnalysisResult:
+    row = db.get_scanned(scanned_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Scanned e-mail not found.")
+    analysis = db.get_analysis(row["analysis_id"]) if row.get("analysis_id") else None
+    if analysis is None:
+        raise HTTPException(status_code=404, detail="The analysis for this e-mail is no longer available.")
+    return AnalysisResult.model_validate(analysis)

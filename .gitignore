@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# local data / caches
+data/raw/
+data/mantra_x.db
+*.db
