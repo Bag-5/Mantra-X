@@ -61,15 +61,12 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
       - name: Build Tauri shell
-        uses: tauri-apps/tauri-action@v0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tauriScript: cargo
-          args: --bundles ${{ matrix.bundles }}
-          projectPath: desktop/tauri
-          uploadAssets: false
+        working-directory: desktop/tauri
+        run: cargo tauri build --bundles ${{ matrix.bundles }}
 
       - name: Upload installer artifacts
         uses: actions/upload-artifact@v4
