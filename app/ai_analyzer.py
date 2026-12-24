@@ -266,22 +266,32 @@ async def analyze(
 
     async with httpx.AsyncClient() as client:
         for model in settings.openrouter_model_chain:
-            # Try structured output first; if the provider rejects the schema request, retry as plain text.
-            for structured in (True, False):
-                try:
-                    raw = await _request(client, model, messages, structured)
-                    result = _validate(_parse_json_object(raw))
-                    return result, model, None
-                except AIError as exc:
-                    errors.append(str(exc))
-                    if structured and exc.kind == "http" and exc.status in (400, 422):
-                        continue  # model likely does not support response_format: retry unstructured
-                    if exc.kind == "parse" and structured:
-                        continue  # truncated / malformed structured reply: retry unstructured once
+            # Free-tier providers flake intermittently (timeouts, 429s, 5xx).
+            # Retry each model once on transient failures before moving on.
+            for attempt in range(2):
+                # Try structured output first; if the provider rejects the schema request, retry as plain text.
+                retryable = False
+                for structured in (True, False):
+                    try:
+                        raw = await _request(client, model, messages, structured)
+                        result = _validate(_parse_json_object(raw))
+                        return result, model, None
+                    except AIError as exc:
+                        errors.append(str(exc))
+                        if structured and exc.kind == "http" and exc.status in (400, 422):
+                            continue  # model likely does not support response_format: retry unstructured
+                        if exc.kind == "parse" and structured:
+                            continue  # truncated / malformed structured reply: retry unstructured once
+                        retryable = exc.kind in ("timeout", "network") or (
+                            exc.kind == "http" and exc.status is not None and exc.status >= 500
+                        ) or (exc.kind == "http" and exc.status == 429)
+                        break
+                    except Exception as exc:  # validation errors and anything unexpected
+                        errors.append(f"{model}: invalid response ({exc.__class__.__name__})")
+                        break
+                if not retryable:
                     break
-                except Exception as exc:  # validation errors and anything unexpected
-                    errors.append(f"{model}: invalid response ({exc.__class__.__name__})")
-                    break
+                logger.warning("Model %s attempt %d failed transiently; retrying once", model, attempt + 1)
             logger.warning("Model %s failed; trying next in chain", model)
 
     return None, None, "; ".join(errors[-3:]) if errors else "All AI models failed"

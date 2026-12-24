@@ -146,6 +146,7 @@ EDITABLE_ENV: dict[str, tuple[str, str]] = {
     "OPENROUTER_MODEL_PRIMARY": ("openrouter_model_primary", "str"),
     "OPENROUTER_MODEL_FALLBACK": ("openrouter_model_fallback", "str"),
     "OPENROUTER_MODEL_TERTIARY": ("openrouter_model_tertiary", "str"),
+    "OPENROUTER_TIMEOUT_SECONDS": ("openrouter_timeout", "float"),
     "VIRUSTOTAL_API_KEY": ("virustotal_api_key", "str"),
     "GOOGLE_CLIENT_ID": ("google_client_id", "str"),
     "GOOGLE_CLIENT_SECRET": ("google_client_secret", "str"),
