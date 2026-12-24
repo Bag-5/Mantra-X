@@ -64,17 +64,8 @@ jobs:
       - name: Install Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
 
-      - name: Ensure git remote for Tauri CLI repo detection
-        run: git remote get-url origin || git remote add origin https://github.com/${{ github.repository }}.git
-
-      - name: Diagnose git state (debug)
-        run: |
-          pwd; ls -la .git 2>&1 | head -5; git remote -v; git rev-parse --show-toplevel
-
       - name: Build Tauri shell
         working-directory: desktop/tauri
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: cargo tauri build --bundles ${{ matrix.bundles }}
 
       - name: Upload installer artifacts

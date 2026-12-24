@@ -1284,15 +1284,23 @@ body.modal-open { overflow: hidden; }
 .settings-actions{display:flex;align-items:center;gap:14px}
 .settings-status{font-size:13px;color:var(--muted,#94a3b8)}
 
-/* Ghanaian kente accent strip (3D woven) + black star */
-.kente-strip{height:16px;position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.22);
+/* Ghanaian kente accent strip (3D woven) + black star in the gold band */
+.kente-strip{height:16px;position:relative;overflow:hidden;display:flex;border-top:1px solid rgba(255,255,255,.22);
   box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -4px 6px rgba(0,0,0,.45);
   background:
     linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%,rgba(0,0,0,.36) 100%),
     repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 7px),
-    repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 2px,transparent 2px 7px),
-    repeating-linear-gradient(90deg,#e01a30 0 28px,#8f0c1d 28px 31px,#ffd21a 31px 55px,#b8860b 55px 58px,#007a45 58px 82px,#004d2c 82px 85px,#e01a30 85px 92px)}
-.kente-strip::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:92px 72%;background-position:43px center}
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 2px,transparent 2px 7px)}
+.k-red,.k-red-dark,.k-gold,.k-gold-dark,.k-green,.k-green-dark,.k-red-tail{position:relative;flex:0 0 auto}
+.k-red{flex-basis:28px;background:#e01a30}
+.k-red-dark{flex-basis:3px;background:#8f0c1d}
+.k-gold{flex-basis:24px;background:#ffd21a}
+.k-gold-dark{flex-basis:3px;background:#b8860b}
+.k-green{flex-basis:24px;background:#007a45}
+.k-green-dark{flex-basis:3px;background:#004d2c}
+.k-red-tail{flex-basis:7px;background:#e01a30}
+.k-gold{display:flex;align-items:center;justify-content:center}
+.k-gold svg{width:14px;height:14px}
 .kente-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:220% 100%;animation:kenteSheen 5.5s ease-in-out infinite}
 @keyframes kenteSheen{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
 .gh-star{width:14px;height:14px;fill:#fcd116;vertical-align:-2px}

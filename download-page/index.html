@@ -104,14 +104,21 @@
     @keyframes nudge{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(6px)}}
     .demo{padding:18px} .steps{padding:20px}
   }
-  .kente-strip{height:18px;position:relative;overflow:hidden;
+  .kente-strip{height:18px;position:relative;overflow:hidden;display:flex;
     box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -5px 7px rgba(0,0,0,.5);
     background:
       linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 38%,rgba(0,0,0,.38) 100%),
       repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 2px,transparent 2px 8px),
-      repeating-linear-gradient(-45deg,rgba(0,0,0,.17) 0 2px,transparent 2px 8px),
-      repeating-linear-gradient(90deg,#e01a30 0 36px,#8f0c1d 36px 40px,#ffd21a 40px 66px,#b8860b 66px 70px,#007a45 70px 96px,#004d2c 96px 100px)}
-  .kente-strip::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111111' d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:100px 72%;background-position:53px center}
+      repeating-linear-gradient(-45deg,rgba(0,0,0,.17) 0 2px,transparent 2px 8px)}
+  .k-red,.k-red-dark,.k-gold,.k-gold-dark,.k-green,.k-green-dark{position:relative;flex:0 0 auto}
+  .k-red{flex-basis:36px;background:#e01a30}
+  .k-red-dark{flex-basis:4px;background:#8f0c1d}
+  .k-gold{flex-basis:26px;background:#ffd21a}
+  .k-gold-dark{flex-basis:4px;background:#b8860b}
+  .k-green{flex-basis:26px;background:#007a45}
+  .k-green-dark{flex-basis:4px;background:#004d2c}
+  .k-gold{display:flex;align-items:center;justify-content:center}
+  .k-gold svg{width:14px;height:14px}
   .kente-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.3) 48%,transparent 62%);background-size:220% 100%;animation:kenteSheen 5.5s ease-in-out infinite}
   @keyframes kenteSheen{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
   .gh-star{width:15px;height:15px;fill:#fcd116;vertical-align:-2px}
@@ -120,7 +127,9 @@
 </style>
 </head>
 <body>
-<div class="kente-strip" aria-hidden="true"></div>
+<div class="kente-strip" aria-hidden="true">
+    <span class="k-red"></span><span class="k-red-dark"></span><span class="k-gold"><svg viewBox="0 0 24 24"><path fill="#111" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></span><span class="k-gold-dark"></span><span class="k-green"></span><span class="k-green-dark"></span>
+  </div>
 <div class="bg"></div><div class="grid-bg"></div>
 <main>
   <div class="hero">
