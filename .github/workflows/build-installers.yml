@@ -1,0 +1,79 @@
+# Build Mantra-X installers for Windows, Linux, and macOS.
+# Run manually (Actions tab -> Build installers -> Run workflow) or on a
+# version tag (v*). Upload the produced artifacts to a GitHub Release;
+# the download page (download-page/) links those release assets.
+name: Build installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            backend_script: packaging/build_backend.ps1
+            bundles: nsis
+            asset_glob: "**/*.exe"
+          - os: ubuntu-22.04
+            backend_script: packaging/build_backend.sh
+            bundles: deb,appimage
+            asset_glob: "**/*.deb"
+          - os: macos-latest
+            backend_script: packaging/build_backend.sh
+            bundles: dmg
+            asset_glob: "**/*.dmg"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python dependencies + freeze backend
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ -f .venv/Scripts/python.exe ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
+          $PY -m pip install -r requirements.txt pillow
+          if [ "${{ matrix.os }}" = "windows-latest" ]; then
+            powershell -ExecutionPolicy Bypass -File packaging/build_backend.ps1
+          else
+            PYTHON="$PY" bash packaging/build_backend.sh
+          fi
+
+      - name: Install Linux Tauri dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Tauri shell
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tauriScript: cargo
+          args: --bundles ${{ matrix.bundles }}
+          projectPath: desktop/tauri
+          uploadAssets: false
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mantra-x-${{ matrix.os }}
+          path: desktop/tauri/target/release/bundle/${{ matrix.asset_glob }}
+          if-no-files-found: error

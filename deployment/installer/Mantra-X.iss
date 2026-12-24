@@ -1,11 +1,11 @@
 ; Mantra-X desktop installer - Inno Setup 6
-; Output: C:\Users\Bag-5\Downloads\Mantra-X-Setup-1.0.0.exe
+; Output: C:\Users\Bag-5\Downloads\Mantra-X-Setup-1.0.1.exe
 ; Ships the Tauri desktop shell + frozen backend + NSSM service scripts.
 ; Secrets are NEVER bundled: a template .env is created on first service
 ; install under %ProgramData%\Mantra-X\.env for the user to fill in.
 
 #define MyAppName "Mantra-X"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "Mantra-X"
 #define MyAppExeName "mantra-x-desktop.exe"
 #define RepoRoot "C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X"
@@ -29,7 +29,7 @@ WizardStyle=modern
 PrivilegesRequired=lowest
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\{#MyAppExeName}
-VersionInfoVersion=1.0.0
+VersionInfoVersion=1.0.1
 VersionInfoDescription=Mantra-X hybrid phishing detection installer
 
 [Languages]

@@ -7,16 +7,32 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+import platform
 import sys
 
 # PyInstaller frozen installs unpack read-only assets (models/, static/) to
 # sys._MEIPASS; dev runs use the repo root. Writable state (.env, SQLite DB)
 # lives in DATA_DIR so an installed copy never writes to Program Files.
 BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
-DATA_DIR = Path(
-    os.environ.get("MANTRAX_DATA_DIR")
-    or Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "Mantra-X"
-) if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
+
+
+def _default_data_dir() -> Path:
+    """Per-OS writable data directory for installed (frozen) copies."""
+    override = os.environ.get("MANTRAX_DATA_DIR")
+    if override:
+        return Path(override)
+    system = platform.system()
+    if system == "Windows":
+        return Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "Mantra-X"
+    if system == "Darwin":
+        return Path.home() / "Library" / "Application Support" / "Mantra-X"
+    # Linux / other POSIX: XDG data home, falling back to ~/.local/share
+    xdg = os.environ.get("XDG_DATA_HOME")
+    base = Path(xdg) if xdg else Path.home() / ".local" / "share"
+    return base / "mantra-x"
+
+
+DATA_DIR = _default_data_dir() if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
 _env_file = DATA_DIR / ".env"
 load_dotenv(_env_file if _env_file.exists() else BASE_DIR / ".env")
 

@@ -20,24 +20,51 @@
   .card h3{margin:0 0 8px;font-size:16px} .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
   .steps{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;text-align:left;margin-bottom:40px}
   .steps h2{margin:0 0 14px;font-size:20px} .steps ol{color:var(--muted);line-height:1.9;margin:0;padding-left:20px}
-  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--teal)}
+  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--teal);word-break:break-all}
   a.src{color:var(--teal)} footer{color:var(--muted);font-size:13px}
+  .os-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .os-btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:15px;padding:12px 22px;border-radius:10px;text-decoration:none}
+  .os-btn:hover{border-color:var(--teal)} .os-btn small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+  .os-btn.recommended{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 6px 22px #2dd4bf33}
+  .os-btn.recommended::after{content:" · your system";color:var(--teal);font-size:11px}
+  @media (max-width:900px){ main{padding:44px 20px 64px} h1{font-size:36px} .sub{font-size:16px} }
+  @media (max-width:640px){
+    main{padding:32px 16px 56px} h1{font-size:30px} .logo{width:72px;height:72px}
+    .btn{display:block;width:100%;text-align:center} .os-row{flex-direction:column}
+    .os-btn{display:block;text-align:center} .grid{grid-template-columns:1fr;margin:32px 0}
+    .steps{padding:20px} .steps ol{line-height:1.7}
+  }
 </style>
 </head>
 <body>
 <main>
-  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Mantra-X logo"><rect width="100" height="100" rx="16" fill="#0f172a"/><rect x="12" y="12" width="76" height="76" rx="10" fill="none" stroke="#2dd4bf" stroke-width="3"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"/></svg>
+  <img class="logo" src="icon.png" alt="Mantra-X shield logo">
   <h1>Mantra<span>-X</span></h1>
   <p class="sub">Hybrid email phishing detection for SME staff — a supervised ML baseline,
   LLM analysis, and VirusTotal threat intelligence combined into one plain-English verdict
   with a 0–100 risk score. Includes a read-only Gmail mailbox monitor.</p>
 
-  <a class="btn" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.0.exe" download>
+  <a class="btn" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>
     Download for Windows
-    <small>Mantra-X-Setup-1.0.0.exe · Windows 10/11 · x64</small>
+    <small>Mantra-X-Setup-1.0.1.exe · Windows 10/11 · x64</small>
   </a>
+  <div class="os-row">
+    <a class="os-btn" data-os="windows" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>Windows<small>.exe installer · x64</small></a>
+    <a class="os-btn" data-os="linux" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb" download>Linux<small>.deb package · x64</small></a>
+    <a class="os-btn" data-os="macos" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-macos.dmg" download>macOS<small>.dmg · Apple Silicon/Intel</small></a>
+  </div>
   <p class="meta">Free download · No Python required — everything is bundled · Source code on
     <a class="src" href="https://github.com/Bag-5/Mantra-X">GitHub</a></p>
+  <script>
+    (function () {
+      var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
+      var os = /Win/i.test(ua) ? "windows" : (/Mac|Macintosh/i.test(ua) ? "macos" : (/Linux|X11/i.test(ua) ? "linux" : ""));
+      if (os) {
+        var btn = document.querySelector('.os-btn[data-os="' + os + '"]');
+        if (btn) btn.classList.add("recommended");
+      }
+    })();
+  </script>
 
   <div class="grid">
     <div class="card"><h3>🤖 Three-layer analysis</h3><p>TF-IDF + Logistic Regression scores the email, an LLM explains the verdict and red flags in plain English, and VirusTotal checks every link domain.</p></div>

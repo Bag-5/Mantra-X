@@ -1,58 +1,57 @@
-"""Generate Mantra-X brand assets with Pillow.
+"""Generate Mantra-X brand assets with Pillow from the Gemini logo originals.
 
-Draws a shield with an "X" on a dark rounded square, then emits:
-  docs/brand/icon.png, icon.ico, installer-banner.bmp (164x314),
-  installer-small.bmp (55x58), and copies sizes into desktop/tauri/icons/.
-Run with the project venv: .venv\\Scripts\\python.exe docs\\brand\\build_brand_assets.py
+Originals (docs/brand/mantra-icon-dark.png, mantra-icon-light.png,
+mantra-wordmark.png) contain the shield-X emblem plus text and a small
+Gemini sparkle in the corner. This script:
+  - crops the emblem tile from the dark icon (excludes text + sparkle)
+  - emits icon.png / icon.ico (docs/brand + desktop/tauri/icons sizes)
+  - emits Inno wizard BMPs at exact sizes (164x314 banner, 55x58 small)
+    using the wordmark for the banner
+Run: .venv\\Scripts\\python.exe docs\\brand\\build_brand_assets.py
 """
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "brand"
-TEAL = (45, 212, 191)
-DARK = (15, 23, 42)
-SIZE = 1024
+ICONS = ROOT / "desktop" / "tauri" / "icons"
+DARK_BG = (13, 22, 38)
 
 
-def draw(size: int) -> Image.Image:
-    s = size
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, s - 1, s - 1], radius=s // 6, fill=DARK + (255,))
-    # shield outline
-    pad = s // 8
-    d.rounded_rectangle([pad, pad, s - pad, s - pad], radius=s // 10, outline=TEAL + (255,), width=max(4, s // 64))
-    # bold X
-    t = max(6, s // 14)
-    m = s * 0.30
-    d.line([m, m, s - m, s - m], fill=TEAL + (255,), width=t)
-    d.line([s - m, m, m, s - m], fill=TEAL + (255,), width=t)
-    try:
-        font = ImageFont.load_default(size=s // 5)
-    except TypeError:
-        font = ImageFont.load_default()
-    d.text((s // 2, s * 0.77), "MX", fill=(226, 232, 240, 255), font=font, anchor="mm")
-    return img
+def crop_emblem() -> Image.Image:
+    src = Image.open(OUT / "mantra-icon-dark.png").convert("RGB")
+    w, h = src.size
+    # Emblem tile sits centered; crop a square around it (text below and the
+    # sparkle at bottom-right fall outside this box).
+    box = (int(w * 0.29), int(h * 0.29), int(w * 0.71), int(h * 0.71))
+    emblem = src.crop(box)
+    return emblem.resize((1024, 1024), Image.LANCZOS)
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    icons = ROOT / "desktop" / "tauri" / "icons"
-    icons.mkdir(parents=True, exist_ok=True)
-    master = draw(SIZE)
+    ICONS.mkdir(parents=True, exist_ok=True)
+    master = crop_emblem()
     master.save(OUT / "icon.png")
-    master.save(OUT / "icon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    master.save(icons / "icon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    sizes = [(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
+    master.save(OUT / "icon.ico", sizes=sizes)
+    master.save(ICONS / "icon.ico", sizes=sizes)
     for name, size in [("32x32.png", 32), ("128x128.png", 128), ("128x128@2x.png", 256), ("icon.png", 512)]:
-        master.resize((size, size), Image.LANCZOS).save(icons / name)
-    banner = Image.new("RGB", (164, 314), DARK)
-    banner.paste(master.resize((140, 140), Image.LANCZOS), (12, 24), master.resize((140, 140), Image.LANCZOS))
+        master.resize((size, size), Image.LANCZOS).save(ICONS / name)
+
+    # Wizard banner: wordmark center-band cropped into 164x314.
+    wm = Image.open(OUT / "mantra-wordmark.png").convert("RGB")
+    w, h = wm.size
+    band = wm.crop((int(w * 0.16), int(h * 0.28), int(w * 0.84), int(h * 0.72)))
+    banner = Image.new("RGB", (164, 314), DARK_BG)
+    band.thumbnail((150, 150), Image.LANCZOS)
+    banner.paste(band, ((164 - band.width) // 2, (314 - band.height) // 2))
     banner.save(OUT / "installer-banner.bmp")
+
     small = master.resize((55, 58), Image.LANCZOS).convert("RGB")
     small.save(OUT / "installer-small.bmp")
-    print(f"brand assets written to {OUT} and {icons}")
+    print(f"brand assets rebuilt from Gemini originals in {OUT}")
 
 
 if __name__ == "__main__":
