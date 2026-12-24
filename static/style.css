@@ -1284,6 +1284,14 @@ body.modal-open { overflow: hidden; }
 .settings-actions{display:flex;align-items:center;gap:14px}
 .settings-status{font-size:13px;color:var(--muted,#94a3b8)}
 
-/* Ghanaian kente accent strip + black star */
-.kente-strip{height:10px;background:repeating-linear-gradient(90deg,#ce1126 0 28px,#fcd116 28px 52px,#006b3f 52px 76px,#111111 76px 92px,#fcd116 92px 104px,#ce1126 104px 120px);border-top:1px solid rgba(255,255,255,.15)}
+/* Ghanaian kente accent strip (3D woven) + black star */
+.kente-strip{height:16px;position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.22);
+  box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -4px 6px rgba(0,0,0,.45);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%,rgba(0,0,0,.36) 100%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(90deg,#e01a30 0 30px,#8f0c1d 30px 33px,#ffd21a 33px 56px,#b8860b 56px 59px,#007a45 59px 82px,#004d2c 82px 85px,#1a1a1a 85px 100px,#000 100px 103px,#ffd21a 103px 115px,#b8860b 115px 118px,#e01a30 118px 136px,#8f0c1d 136px 139px)}
+.kente-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:220% 100%;animation:kenteSheen 5.5s ease-in-out infinite}
+@keyframes kenteSheen{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
 .gh-star{width:14px;height:14px;fill:#fcd116;vertical-align:-2px}

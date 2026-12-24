@@ -104,7 +104,15 @@
     @keyframes nudge{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(6px)}}
     .demo{padding:18px} .steps{padding:20px}
   }
-  .kente-strip{height:12px;background:repeating-linear-gradient(90deg,#ce1126 0 34px,#fcd116 34px 62px,#006b3f 62px 90px,#111111 90px 108px,#fcd116 108px 122px,#ce1126 122px 142px);box-shadow:0 2px 14px #00000066}
+  .kente-strip{height:18px;position:relative;overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -5px 7px rgba(0,0,0,.5);
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 38%,rgba(0,0,0,.38) 100%),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 2px,transparent 2px 8px),
+      repeating-linear-gradient(-45deg,rgba(0,0,0,.17) 0 2px,transparent 2px 8px),
+      repeating-linear-gradient(90deg,#e01a30 0 36px,#8f0c1d 36px 40px,#ffd21a 40px 66px,#b8860b 66px 70px,#007a45 70px 96px,#004d2c 96px 100px,#1a1a1a 100px 118px,#000 118px 122px,#ffd21a 122px 136px,#b8860b 136px 140px,#e01a30 140px 160px,#8f0c1d 160px 164px)}
+  .kente-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.3) 48%,transparent 62%);background-size:220% 100%;animation:kenteSheen 5.5s ease-in-out infinite}
+  @keyframes kenteSheen{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
   .gh-star{width:15px;height:15px;fill:#fcd116;vertical-align:-2px}
   .gh-line{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;margin-top:10px}
   @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
