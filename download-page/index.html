@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantra-X — Download for Windows</title>
+<meta name="description" content="Mantra-X is a hybrid email phishing detection system combining supervised machine learning with LLM analysis and VirusTotal threat intelligence.">
+<style>
+  :root{--bg:#0f172a;--card:#111c33;--line:#1e2a45;--teal:#2dd4bf;--text:#e2e8f0;--muted:#94a3b8}
+  *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#134e4a33,transparent),var(--bg);color:var(--text)}
+  main{max-width:920px;margin:0 auto;padding:64px 24px 80px;text-align:center}
+  .logo{width:96px;height:96px;margin:0 auto 20px;display:block}
+  h1{font-size:44px;margin:0 0 8px;letter-spacing:-.5px} h1 span{color:var(--teal)}
+  .sub{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 28px;line-height:1.6}
+  .btn{display:inline-block;background:var(--teal);color:#04201c;font-weight:700;font-size:18px;padding:16px 34px;border-radius:12px;text-decoration:none;box-shadow:0 8px 30px #2dd4bf44}
+  .btn:hover{filter:brightness(1.08)} .btn small{display:block;font-weight:400;font-size:12px;opacity:.75;margin-top:2px}
+  .meta{color:var(--muted);font-size:13px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:48px 0;text-align:left}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:16px} .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;text-align:left;margin-bottom:40px}
+  .steps h2{margin:0 0 14px;font-size:20px} .steps ol{color:var(--muted);line-height:1.9;margin:0;padding-left:20px}
+  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--teal)}
+  a.src{color:var(--teal)} footer{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Mantra-X logo"><rect width="100" height="100" rx="16" fill="#0f172a"/><rect x="12" y="12" width="76" height="76" rx="10" fill="none" stroke="#2dd4bf" stroke-width="3"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"/></svg>
+  <h1>Mantra<span>-X</span></h1>
+  <p class="sub">Hybrid email phishing detection for SME staff — a supervised ML baseline,
+  LLM analysis, and VirusTotal threat intelligence combined into one plain-English verdict
+  with a 0–100 risk score. Includes a read-only Gmail mailbox monitor.</p>
+
+  <a class="btn" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.0.exe" download>
+    Download for Windows
+    <small>Mantra-X-Setup-1.0.0.exe · Windows 10/11 · x64</small>
+  </a>
+  <p class="meta">Free download · No Python required — everything is bundled · Source code on
+    <a class="src" href="https://github.com/Bag-5/Mantra-X">GitHub</a></p>
+
+  <div class="grid">
+    <div class="card"><h3>🤖 Three-layer analysis</h3><p>TF-IDF + Logistic Regression scores the email, an LLM explains the verdict and red flags in plain English, and VirusTotal checks every link domain.</p></div>
+    <div class="card"><h3>📬 Mailbox monitor</h3><p>Connect staff Gmail inboxes read-only. New mail is triaged locally and only suspicious messages use the AI/VirusTotal layers, saving quota.</p></div>
+    <div class="card"><h3>🔒 Private by design</h3><p>Runs as a local Windows service on your PC. Your API keys stay in <code>%ProgramData%\Mantra-X\.env</code> — never bundled with the installer.</p></div>
+  </div>
+
+  <section class="steps">
+    <h2>After installing</h2>
+    <ol>
+      <li>Approve the Windows prompt — the <b>MantraXApi</b> service installs and starts automatically.</li>
+      <li>Open <code>%ProgramData%\Mantra-X\.env</code> and add your keys: <code>OPENROUTER_API_KEY</code>, <code>VIRUSTOTAL_API_KEY</code> (and Google OAuth keys only if you want the Gmail monitor).</li>
+      <li>Restart the service: <code>Restart-Service MantraXApi</code> in an elevated PowerShell.</li>
+      <li>Launch <b>Mantra-X</b> from the Start menu — or open <code>http://localhost:8123</code> in your browser.</li>
+    </ol>
+  </section>
+
+  <footer>Mantra-X · Hybrid ML + LLM phishing detection · <a class="src" href="https://github.com/Bag-5/Mantra-X">github.com/Bag-5/Mantra-X</a></footer>
+</main>
+</body>
+</html>

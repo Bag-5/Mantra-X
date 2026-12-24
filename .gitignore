@@ -10,3 +10,15 @@ __pycache__/
 data/raw/
 data/mantra_x.db
 *.db
+
+# packaging build artefacts (machine-specific / binary)
+packaging/dist/
+packaging/build/
+packaging/*.spec
+desktop/tauri/target/
+deployment/windows/tools/
+deployment/windows/*.cmd
+docs/brand/*.bmp
+download-page/.vercel/
+download-page/.env.local
+.mx-tauri-build.log

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mantra-X</title>
+<style>body{font-family:Segoe UI,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:grid;place-items:center;height:100vh;margin:0}small{color:#94a3b8}</style>
+<script>
+  // Fallback only: shown while the window boots toward the local service.
+  // Once the Mantra-X service answers, redirect into the real dashboard.
+  async function poll() {
+    try {
+      const r = await fetch('http://127.0.0.1:8123/api/health', {signal: AbortSignal.timeout(1500)});
+      if (r.ok) { location.href = 'http://127.0.0.1:8123/'; return; }
+    } catch (e) { /* service not up yet */ }
+    setTimeout(poll, 2000);
+  }
+  window.addEventListener('load', poll);
+</script></head>
+<body><div style="text-align:center"><h1>Mantra-X</h1><p>Waiting for the Mantra-X service…</p><small>Make sure the MantraXApi service is running, then this page will connect automatically.</small></div></body>
+</html>

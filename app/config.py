@@ -7,8 +7,18 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+import sys
+
+# PyInstaller frozen installs unpack read-only assets (models/, static/) to
+# sys._MEIPASS; dev runs use the repo root. Writable state (.env, SQLite DB)
+# lives in DATA_DIR so an installed copy never writes to Program Files.
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+DATA_DIR = Path(
+    os.environ.get("MANTRAX_DATA_DIR")
+    or Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "Mantra-X"
+) if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
+_env_file = DATA_DIR / ".env"
+load_dotenv(_env_file if _env_file.exists() else BASE_DIR / ".env")
 
 
 def _env(name: str, default: str = "") -> str:
@@ -97,7 +107,10 @@ class Settings:
     gmail_ai_ml_threshold: float = _env_float("GMAIL_AI_ML_THRESHOLD", 0.30)
 
     # Storage and model artefacts
-    database_path: Path = BASE_DIR / _env("DATABASE_PATH", "data/mantra_x.db")
+    database_path: Path = (
+        Path(p) if Path(p := _env("DATABASE_PATH", "data/mantra_x.db")).is_absolute()
+        else DATA_DIR / p
+    )
     model_path: Path = BASE_DIR / "models" / "baseline.pkl"
     metrics_path: Path = BASE_DIR / "models" / "metrics.json"
 

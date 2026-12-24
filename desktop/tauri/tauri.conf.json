@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Mantra-X",
+  "version": "1.0.0",
+  "identifier": "com.mantra-x.desktop",
+  "build": {
+    "frontendDist": "./frontend"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Mantra-X",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 640,
+        "resizable": true,
+        "center": true,
+        "url": "http://127.0.0.1:8123"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "Mantra-X",
+    "category": "Utility",
+    "shortDescription": "Mantra-X desktop console",
+    "longDescription": "Desktop console for Mantra-X, the hybrid email phishing detection system. Connects to the local service at http://127.0.0.1:8123."
+  }
+}
