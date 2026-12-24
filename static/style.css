@@ -1283,3 +1283,7 @@ body.modal-open { overflow: hidden; }
 .settings-field input,.settings-field select{padding:10px 12px;border-radius:8px;border:1px solid var(--border,rgba(148,163,184,.35));background:transparent;color:inherit;font:inherit}
 .settings-actions{display:flex;align-items:center;gap:14px}
 .settings-status{font-size:13px;color:var(--muted,#94a3b8)}
+
+/* Ghanaian kente accent strip + black star */
+.kente-strip{height:10px;background:repeating-linear-gradient(90deg,#ce1126 0 28px,#fcd116 28px 52px,#006b3f 52px 76px,#111111 76px 92px,#fcd116 92px 104px,#ce1126 104px 120px);border-top:1px solid rgba(255,255,255,.15)}
+.gh-star{width:14px;height:14px;fill:#fcd116;vertical-align:-2px}

@@ -104,10 +104,14 @@
     @keyframes nudge{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(6px)}}
     .demo{padding:18px} .steps{padding:20px}
   }
+  .kente-strip{height:12px;background:repeating-linear-gradient(90deg,#ce1126 0 34px,#fcd116 34px 62px,#006b3f 62px 90px,#111111 90px 108px,#fcd116 108px 122px,#ce1126 122px 142px);box-shadow:0 2px 14px #00000066}
+  .gh-star{width:15px;height:15px;fill:#fcd116;vertical-align:-2px}
+  .gh-line{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;margin-top:10px}
   @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
 </style>
 </head>
 <body>
+<div class="kente-strip" aria-hidden="true"></div>
 <div class="bg"></div><div class="grid-bg"></div>
 <main>
   <div class="hero">
@@ -115,7 +119,7 @@
     <div class="orb" style="width:180px;height:180px;background:#22d3ee;right:6%;top:120px;animation-delay:-4s"></div>
     <img class="logo" src="icon.png" alt="Mantra-X shield logo">
     <h1>Mantra<span class="grad">-X</span></h1>
-    <p class="tagline">Hybrid Phishing Detection</p>
+    <p class="tagline">Hybrid Phishing Detection · 🇬🇭 Made in Ghana</p>
     <p class="sub">Paste a suspicious email. Three independent layers — a supervised ML baseline, an LLM analyst, and VirusTotal threat intelligence — fuse into one plain-English verdict with a 0–100 risk score, built for non-technical SME staff.</p>
 
     <a class="btn" id="mainDownload" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>
@@ -195,6 +199,7 @@
     </div>
   </section>
 
+  <div class="gh-line"><svg class="gh-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><span>Proudly built in Ghana — from Accra to the world</span></div>
   <footer>Mantra-X · Hybrid ML + LLM phishing detection · <a class="src" href="https://github.com/Bag-5/Mantra-X">github.com/Bag-5/Mantra-X</a></footer>
 </main>
 <script>
