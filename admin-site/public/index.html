@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantra-X Admin</title>
+<link rel="icon" href="icon.png">
+<style>.logo-img{width:84px;height:84px;border-radius:22px;box-shadow:0 14px 36px rgba(45,212,191,.28);display:block;margin:0 auto}</style>
 <style>
   :root{--bg:#0f172a;--card:#111c33;--line:#1e2a45;--teal:#2dd4bf;--text:#e2e8f0;--muted:#94a3b8;--red:#fb7185}
   *{box-sizing:border-box}
@@ -35,14 +37,14 @@
 </head>
 <body>
 <header>
-  <h1>Mantra<span>-X</span> Admin</h1>
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="icon.png" alt="Mantra-X logo" style="width:38px;height:38px;border-radius:10px">Mantra<span>-X</span> Admin</h1>
   <span><span class="muted" id="who">Neon · Bag-5 · mantra-x</span>
   <button id="logoutBtn" class="ghost hidden" style="margin-left:10px">Sign out</button></span>
 </header>
 <main>
   <div id="loginScreen" style="max-width:380px;margin:48px auto">
     <section style="text-align:center;padding:28px 24px">
-      <div style="font-size:40px;margin-bottom:6px">🛡️</div>
+      <img class="logo-img" src="icon.png" alt="Mantra-X logo" style="margin-bottom:12px">
       <h2 style="font-size:20px">Sign in to Mantra-X Admin</h2>
       <p class="muted" style="margin:0 0 18px">API clients · keys · usage — powered by Neon</p>
       <div id="loginErr"></div>
