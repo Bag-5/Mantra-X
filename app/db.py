@@ -78,8 +78,40 @@ def init_db() -> None:
                 ON scanned_emails(mailbox_id, received_epoch DESC);
             CREATE INDEX IF NOT EXISTS idx_scanned_verdict
                 ON scanned_emails(verdict);
+            CREATE TABLE IF NOT EXISTS blocked_senders (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                mailbox_id INTEGER NOT NULL,
+                sender_email TEXT NOT NULL,
+                sender_name TEXT DEFAULT '',
+                filter_id TEXT DEFAULT '',
+                created_at TEXT NOT NULL,
+                UNIQUE(mailbox_id, sender_email)
+            );
+            CREATE TABLE IF NOT EXISTS mailbox_actions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                mailbox_id INTEGER NOT NULL,
+                scanned_id INTEGER,
+                gmail_id TEXT DEFAULT '',
+                action TEXT NOT NULL,
+                sender TEXT DEFAULT '',
+                subject TEXT DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'done',
+                error TEXT DEFAULT '',
+                created_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_actions_mailbox
+                ON mailbox_actions(mailbox_id, id DESC);
             """
         )
+        _ensure_column(conn, "mailboxes", "granted_scopes", "TEXT DEFAULT ''")
+        _ensure_column(conn, "scanned_emails", "action_status", "TEXT DEFAULT ''")
+        _ensure_column(conn, "scanned_emails", "acted_at", "TEXT")
+
+
+def _ensure_column(conn: sqlite3.Connection, table: str, column: str, decl: str) -> None:
+    cols = {row[1] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+    if column not in cols:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
 
 
 def save_analysis(result: dict[str, Any]) -> int:
@@ -216,30 +248,35 @@ def _public_mailbox(row: sqlite3.Row) -> dict[str, Any]:
     return data
 
 
-def upsert_mailbox(email: str, name: str, refresh_token_enc: str) -> int:
+def upsert_mailbox(
+    email: str, name: str, refresh_token_enc: str, granted_scopes: str = ""
+) -> int:
     """Insert a new connected mailbox or refresh the token of an existing one."""
     email = email.strip().lower()
     with _lock, _connect() as conn:
         row = conn.execute(
-            "SELECT id, refresh_token_enc FROM mailboxes WHERE email = ?", (email,)
+            "SELECT id, refresh_token_enc, granted_scopes FROM mailboxes WHERE email = ?",
+            (email,),
         ).fetchone()
         if row is not None:
             token = refresh_token_enc or row["refresh_token_enc"]
+            scopes = granted_scopes or (row["granted_scopes"] or "")
             conn.execute(
                 """
                 UPDATE mailboxes
-                SET name = ?, refresh_token_enc = ?, status = 'active', last_error = ''
+                SET name = ?, refresh_token_enc = ?, granted_scopes = ?,
+                    status = 'active', last_error = ''
                 WHERE id = ?
                 """,
-                (name, token, row["id"]),
+                (name, token, scopes, row["id"]),
             )
             return int(row["id"])
         cur = conn.execute(
             """
-            INSERT INTO mailboxes (email, name, refresh_token_enc, added_at)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO mailboxes (email, name, refresh_token_enc, granted_scopes, added_at)
+            VALUES (?, ?, ?, ?, ?)
             """,
-            (email, name, refresh_token_enc, utc_now_iso()),
+            (email, name, refresh_token_enc, granted_scopes, utc_now_iso()),
         )
         return int(cur.lastrowid)
 
@@ -344,7 +381,8 @@ def add_scanned_email(
 _SCANNED_SELECT = """
     SELECT s.id, s.mailbox_id, m.email AS mailbox_email, s.gmail_id, s.subject, s.sender,
            s.snippet, s.received_at, s.received_epoch, s.verdict, s.risk_score,
-           s.confidence, s.analysis_id, s.ai_used, s.scanned_at
+           s.confidence, s.analysis_id, s.ai_used, s.scanned_at,
+           COALESCE(s.action_status, '') AS action_status, s.acted_at
     FROM scanned_emails s
     JOIN mailboxes m ON m.id = s.mailbox_id
 """
@@ -384,6 +422,115 @@ def get_scanned(scanned_id: int) -> dict[str, Any] | None:
     item = dict(row)
     item["ai_used"] = bool(item.get("ai_used"))
     return item
+
+
+# --- Blocked senders & mailbox action audit ----------------------------------
+
+
+def add_blocked_sender(
+    mailbox_id: int, sender_email: str, sender_name: str = "", filter_id: str = ""
+) -> int:
+    sender_email = sender_email.strip().lower()
+    with _lock, _connect() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO blocked_senders (mailbox_id, sender_email, sender_name, filter_id, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(mailbox_id, sender_email) DO UPDATE SET
+                sender_name = excluded.sender_name,
+                filter_id = COALESCE(NULLIF(excluded.filter_id, ''), blocked_senders.filter_id)
+            """,
+            (mailbox_id, sender_email, sender_name, filter_id or "", utc_now_iso()),
+        )
+        row = conn.execute(
+            "SELECT id FROM blocked_senders WHERE mailbox_id = ? AND sender_email = ?",
+            (mailbox_id, sender_email),
+        ).fetchone()
+        return int(row["id"]) if row else int(cur.lastrowid)
+
+
+def set_block_filter_id(block_id: int, filter_id: str) -> None:
+    with _lock, _connect() as conn:
+        conn.execute(
+            "UPDATE blocked_senders SET filter_id = ? WHERE id = ?", (filter_id, block_id)
+        )
+
+
+def list_blocked_senders(mailbox_id: int | None = None) -> list[dict[str, Any]]:
+    with _lock, _connect() as conn:
+        if mailbox_id is None:
+            rows = conn.execute(
+                "SELECT * FROM blocked_senders ORDER BY id DESC"
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM blocked_senders WHERE mailbox_id = ? ORDER BY id DESC",
+                (mailbox_id,),
+            ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def get_blocked_sender(block_id: int) -> dict[str, Any] | None:
+    with _lock, _connect() as conn:
+        row = conn.execute(
+            "SELECT * FROM blocked_senders WHERE id = ?", (block_id,)
+        ).fetchone()
+    return dict(row) if row else None
+
+
+def is_blocked_sender(mailbox_id: int, sender_email: str) -> bool:
+    with _lock, _connect() as conn:
+        row = conn.execute(
+            "SELECT 1 FROM blocked_senders WHERE mailbox_id = ? AND sender_email = ?",
+            (mailbox_id, sender_email.strip().lower()),
+        ).fetchone()
+    return row is not None
+
+
+def delete_blocked_sender(block_id: int) -> bool:
+    with _lock, _connect() as conn:
+        cur = conn.execute("DELETE FROM blocked_senders WHERE id = ?", (block_id,))
+        return cur.rowcount > 0
+
+
+def log_mailbox_action(
+    *, mailbox_id: int, scanned_id: int | None, gmail_id: str, action: str,
+    sender: str = "", subject: str = "", status: str = "done", error: str = "",
+) -> int:
+    with _lock, _connect() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO mailbox_actions
+                (mailbox_id, scanned_id, gmail_id, action, sender, subject, status, error, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (mailbox_id, scanned_id, gmail_id or "", action, sender, subject,
+             status, error[:400], utc_now_iso()),
+        )
+        return int(cur.lastrowid)
+
+
+def list_mailbox_actions(mailbox_id: int | None = None, limit: int = 50) -> list[dict[str, Any]]:
+    with _lock, _connect() as conn:
+        if mailbox_id is None:
+            rows = conn.execute(
+                "SELECT * FROM mailbox_actions ORDER BY id DESC LIMIT ?",
+                (max(1, min(int(limit), 200)),),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM mailbox_actions WHERE mailbox_id = ? ORDER BY id DESC LIMIT ?",
+                (mailbox_id, max(1, min(int(limit), 200))),
+            ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def set_scanned_action(scanned_id: int, action_status: str) -> None:
+    with _lock, _connect() as conn:
+        conn.execute(
+            "UPDATE scanned_emails SET action_status = ?, acted_at = ? WHERE id = ?",
+            (action_status, utc_now_iso() if action_status else None, scanned_id),
+        )
 
 
 def utc_now_iso() -> str:

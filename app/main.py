@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import db, google_oauth, ml_baseline, pipeline, scanner, threat_intel
+from . import db, gmail_client, google_oauth, ml_baseline, pipeline, scanner, threat_intel
 from .config import ENV_FILE, env_settings_view, settings, update_env_settings
 from .samples import SAMPLES
 from .schemas import (
@@ -202,7 +202,10 @@ async def google_callback(
         info = await google_oauth.fetch_userinfo(token["access_token"])
         email = str(info["email"]).strip().lower()
         name = str(info.get("name") or "")
-        mailbox_id = db.upsert_mailbox(email, name, google_oauth.encrypt_token(refresh_token))
+        mailbox_id = db.upsert_mailbox(
+            email, name, google_oauth.encrypt_token(refresh_token),
+            granted_scopes=str(token.get("scope") or ""),
+        )
     except google_oauth.GoogleAuthError as exc:
         logger.warning("Google OAuth callback failed: %s", exc)
         return _monitor_redirect(error=f"Could not connect the mailbox: {exc}")
@@ -227,6 +230,7 @@ async def mailboxes() -> list[MailboxInfo]:
         progress = scanner.get_scan_state(mailbox["id"])
         mailbox["scanning"] = bool(progress and progress.get("running"))
         mailbox["progress"] = progress
+        mailbox["can_act"] = google_oauth.has_modify_scope(mailbox.get("granted_scopes"))
         items.append(MailboxInfo.model_validate(mailbox))
     return items
 
@@ -273,3 +277,164 @@ async def scanned_detail(scanned_id: int) -> AnalysisResult:
     if analysis is None:
         raise HTTPException(status_code=404, detail="The analysis for this e-mail is no longer available.")
     return AnalysisResult.model_validate(analysis)
+
+
+# ---------------------------------------------------------------------------
+# Inbox actions: trash / spam / block (+ undo) on monitored messages
+# ---------------------------------------------------------------------------
+
+
+async def _mailbox_access_token(mailbox_id: int) -> str:
+    mailbox = db.get_mailbox(mailbox_id, include_secret=True)
+    if mailbox is None:
+        raise HTTPException(status_code=404, detail="Mailbox not found.")
+    if not google_oauth.has_modify_scope(mailbox.get("granted_scopes")):
+        raise HTTPException(
+            status_code=403,
+            detail="This mailbox is connected read-only. Reconnect Gmail to enable "
+                   "delete/block actions (the new consent adds the modify scope).",
+        )
+    try:
+        refresh_token = google_oauth.decrypt_token(mailbox["refresh_token_enc"])
+        return await google_oauth.refresh_access_token(refresh_token)
+    except google_oauth.GoogleAuthError as exc:
+        db.set_mailbox_status(mailbox_id, "needs_reauth", str(exc))
+        raise HTTPException(status_code=401, detail=f"Gmail re-authentication needed. {exc}") from exc
+
+
+async def _apply_action(scanned_id: int, action: str) -> dict[str, Any]:
+    row = db.get_scanned(scanned_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Scanned e-mail not found.")
+    mailbox_id, gmail_id = int(row["mailbox_id"]), str(row["gmail_id"])
+    sender_email = gmail_client.extract_sender_email(row.get("sender", ""))
+    token = await _mailbox_access_token(mailbox_id)
+    try:
+        if action == "trash":
+            await gmail_client.trash_message(token, gmail_id)
+            new_status = "trashed"
+        elif action == "untrash":
+            await gmail_client.untrash_message(token, gmail_id)
+            new_status = ""
+        elif action == "spam":
+            await gmail_client.modify_labels(
+                token, gmail_id, add=["SPAM"], remove=["INBOX"])
+            new_status = "spam"
+        elif action == "unspam":
+            await gmail_client.modify_labels(
+                token, gmail_id, add=["INBOX"], remove=["SPAM"])
+            new_status = ""
+        elif action == "block":
+            if not sender_email:
+                raise HTTPException(
+                    status_code=422, detail="Could not read a sender address to block.")
+            block_id = db.add_blocked_sender(
+                mailbox_id, sender_email,
+                sender_name=gmail_client.sender_display_name(row.get("sender", "")))
+            filter_id = ""
+            try:
+                filter_id = await gmail_client.create_block_filter(token, sender_email)
+                if filter_id:
+                    db.set_block_filter_id(block_id, filter_id)
+            except gmail_client.GmailError:
+                logger.warning("Block filter creation failed for %s; "
+                               "blocklist record kept (scanner will auto-trash).", sender_email)
+            await gmail_client.trash_message(token, gmail_id)
+            new_status = "blocked"
+        else:
+            raise HTTPException(status_code=422, detail=f"Unknown action: {action}")
+    except gmail_client.GmailError as exc:
+        db.log_mailbox_action(
+            mailbox_id=mailbox_id, scanned_id=scanned_id, gmail_id=gmail_id,
+            action=action, sender=row.get("sender", ""), subject=row.get("subject", ""),
+            status="error", error=str(exc))
+        status = 403 if exc.status == 403 else 502
+        raise HTTPException(status_code=status, detail=str(exc)) from exc
+
+    db.set_scanned_action(scanned_id, new_status)
+    db.log_mailbox_action(
+        mailbox_id=mailbox_id, scanned_id=scanned_id, gmail_id=gmail_id,
+        action=action, sender=row.get("sender", ""), subject=row.get("subject", ""))
+    return {"scanned_id": scanned_id, "action": action, "action_status": new_status}
+
+
+@app.post("/api/scanned/actions/bulk")
+async def scanned_bulk(payload: dict[str, Any]) -> dict[str, Any]:
+    ids = payload.get("ids") or []
+    action = str(payload.get("action") or "")
+    if action not in ("trash", "spam", "block"):
+        raise HTTPException(status_code=422, detail="action must be trash, spam or block.")
+    if not isinstance(ids, list) or not ids or len(ids) > 50:
+        raise HTTPException(status_code=422, detail="ids must be a list of 1-50 scanned e-mail ids.")
+    results = []
+    for scanned_id in ids:
+        try:
+            results.append(await _apply_action(int(scanned_id), action))
+        except HTTPException as exc:
+            results.append({"scanned_id": scanned_id, "action": action,
+                            "error": str(exc.detail), "status": exc.status_code})
+    return {"action": action, "results": results}
+
+
+@app.post("/api/scanned/{scanned_id}/trash")
+async def scanned_trash(scanned_id: int) -> dict[str, Any]:
+    return await _apply_action(scanned_id, "trash")
+
+
+@app.post("/api/scanned/{scanned_id}/untrash")
+async def scanned_untrash(scanned_id: int) -> dict[str, Any]:
+    return await _apply_action(scanned_id, "untrash")
+
+
+@app.post("/api/scanned/{scanned_id}/spam")
+async def scanned_spam(scanned_id: int) -> dict[str, Any]:
+    return await _apply_action(scanned_id, "spam")
+
+
+@app.post("/api/scanned/{scanned_id}/unspam")
+async def scanned_unspam(scanned_id: int) -> dict[str, Any]:
+    return await _apply_action(scanned_id, "unspam")
+
+
+@app.post("/api/scanned/{scanned_id}/block")
+async def scanned_block(scanned_id: int) -> dict[str, Any]:
+    return await _apply_action(scanned_id, "block")
+
+
+@app.get("/api/blocked")
+async def blocked_list_all() -> list[dict[str, Any]]:
+    return db.list_blocked_senders(None)
+
+
+@app.get("/api/mailboxes/{mailbox_id}/blocked")
+async def blocked_list(mailbox_id: int) -> list[dict[str, Any]]:
+    if db.get_mailbox(mailbox_id) is None:
+        raise HTTPException(status_code=404, detail="Mailbox not found.")
+    return db.list_blocked_senders(mailbox_id)
+
+
+@app.delete("/api/blocked/{block_id}")
+async def blocked_delete(block_id: int) -> dict[str, Any]:
+    row = db.get_blocked_sender(block_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Blocked sender not found.")
+    # Best effort: remove the Gmail filter too. If the mailbox is read-only the
+    # blocklist record is still removed; the filter may keep working in Gmail.
+    try:
+        token = await _mailbox_access_token(int(row["mailbox_id"]))
+        await gmail_client.delete_filter(token, row.get("filter_id", ""))
+    except HTTPException:
+        logger.info("Unblock %s: could not reach Gmail to remove filter; "
+                    "removed Mantra-X blocklist record only.", row.get("sender_email"))
+    db.delete_blocked_sender(block_id)
+    db.log_mailbox_action(
+        mailbox_id=int(row["mailbox_id"]), scanned_id=None, gmail_id="",
+        action="unblock", sender=row.get("sender_email", ""))
+    return {"deleted": block_id}
+
+
+@app.get("/api/mailboxes/{mailbox_id}/actions")
+async def mailbox_actions(mailbox_id: int, limit: int = Query(default=50, ge=1, le=200)) -> list[dict[str, Any]]:
+    if db.get_mailbox(mailbox_id) is None:
+        raise HTTPException(status_code=404, detail="Mailbox not found.")
+    return db.list_mailbox_actions(mailbox_id, limit)

@@ -122,6 +122,20 @@ def parse_message(message: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def extract_sender_email(sender: str) -> str:
+    """Pull the bare address out of a From header ('Name <a@b.c>' -> 'a@b.c')."""
+    match = re.search(r"<([^>]+)>", sender or "")
+    addr = (match.group(1) if match else (sender or "")).strip().strip("<>\"'")
+    parts = addr.split()
+    addr = parts[0] if parts else addr
+    return addr.lower() if "@" in addr else ""
+
+
+def sender_display_name(sender: str) -> str:
+    match = re.match(r'\s*"?([^"<]+?)"?\s*<', sender or "")
+    return match.group(1).strip() if match else ""
+
+
 def _headers(access_token: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
 
@@ -145,7 +159,8 @@ async def _get(
         raise GmailError("Gmail rejected the access token.", status=401)
     if resp.status_code == 403:
         raise GmailError(
-            "Gmail API access was denied. Check that the Gmail API is enabled and the read-only scope was granted.",
+            "Gmail denied this action. The mailbox may still be connected read-only — "
+            "reconnect it so Mantra-X gets the modify scope.",
             status=403,
         )
     if resp.status_code == 429:
@@ -176,3 +191,76 @@ async def get_message(access_token: str, message_id: str) -> dict[str, Any]:
             params={"format": "full"},
         )
     return parse_message(data)
+
+
+async def _write(
+    client: httpx.AsyncClient, method: str, url: str, access_token: str,
+    *, json_body: dict[str, Any] | None = None, params: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    try:
+        resp = await client.request(
+            method, url, headers=_headers(access_token), json=json_body,
+            params=params, timeout=settings.google_http_timeout,
+        )
+    except httpx.TimeoutException as exc:
+        raise GmailError("Gmail request timed out.") from exc
+    except httpx.HTTPError as exc:
+        raise GmailError(f"Gmail could not be reached ({exc.__class__.__name__}).") from exc
+    if resp.status_code == 401:
+        raise GmailError("Gmail rejected the access token.", status=401)
+    if resp.status_code == 403:
+        raise GmailError(
+            "Gmail denied this action. The mailbox may still be connected read-only — "
+            "reconnect it so Mantra-X gets the modify scope.",
+            status=403,
+        )
+    if resp.status_code == 429:
+        raise GmailError("Gmail rate limit reached; try again shortly.", status=429)
+    if resp.status_code not in (200, 201, 204):
+        raise GmailError(f"Gmail returned HTTP {resp.status_code}.", status=resp.status_code)
+    return resp.json() if resp.content else {}
+
+
+def _self(path: str) -> str:
+    return f"{settings.gmail_base_url}/users/me/{path}"
+
+
+async def trash_message(access_token: str, message_id: str) -> None:
+    async with httpx.AsyncClient() as client:
+        await _write(client, "POST", _self(f"messages/{message_id}/trash"), access_token)
+
+
+async def untrash_message(access_token: str, message_id: str) -> None:
+    async with httpx.AsyncClient() as client:
+        await _write(client, "POST", _self(f"messages/{message_id}/untrash"), access_token)
+
+
+async def modify_labels(
+    access_token: str, message_id: str,
+    *, add: list[str] | None = None, remove: list[str] | None = None,
+) -> None:
+    body: dict[str, Any] = {}
+    if add:
+        body["addLabelIds"] = add
+    if remove:
+        body["removeLabelIds"] = remove
+    async with httpx.AsyncClient() as client:
+        await _write(client, "POST", _self(f"messages/{message_id}/modify"), access_token, json_body=body)
+
+
+async def create_block_filter(access_token: str, sender_email: str) -> str:
+    """Gmail filter: future mail from this sender skips the inbox into Trash."""
+    body = {
+        "criteria": {"from": sender_email},
+        "action": {"removeLabelIds": ["INBOX"], "addLabelIds": ["TRASH"]},
+    }
+    async with httpx.AsyncClient() as client:
+        data = await _write(client, "POST", _self("settings/filters"), access_token, json_body=body)
+    return str(data.get("id") or "")
+
+
+async def delete_filter(access_token: str, filter_id: str) -> None:
+    if not filter_id:
+        return
+    async with httpx.AsyncClient() as client:
+        await _write(client, "DELETE", _self(f"settings/filters/{filter_id}"), access_token)

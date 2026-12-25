@@ -155,6 +155,30 @@ async def _scan_mailbox(mailbox_id: int, state: dict[str, Any]) -> None:
             state["processed"] = index
             continue
 
+        sender_email = gmail_client.extract_sender_email(msg.get("sender", ""))
+        if sender_email and db.is_blocked_sender(mailbox_id, sender_email):
+            # Blocked sender: trash without spending AI/VT quota on it.
+            state["processed"] = index
+            try:
+                await gmail_client.trash_message(access_token, message_id)
+                db.log_mailbox_action(
+                    mailbox_id=mailbox_id, scanned_id=None, gmail_id=message_id,
+                    action="block_auto_trash", sender=msg.get("sender", ""),
+                    subject=msg.get("subject", ""),
+                )
+                logger.info("Blocked sender mail auto-trashed for %s: %s",
+                            mailbox["email"], sender_email)
+            except gmail_client.GmailError as exc:
+                db.log_mailbox_action(
+                    mailbox_id=mailbox_id, scanned_id=None, gmail_id=message_id,
+                    action="block_auto_trash", sender=msg.get("sender", ""),
+                    subject=msg.get("subject", ""), status="error", error=str(exc),
+                )
+                logger.warning("Could not auto-trash blocked mail %s: %s", message_id, exc)
+            if msg["received_epoch"]:
+                processed_epochs.append(int(msg["received_epoch"]))
+            continue
+
         try:
             payload = await pipeline.analyze_email_text(msg["raw_text"], triage=True)
         except Exception:

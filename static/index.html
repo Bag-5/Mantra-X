@@ -178,11 +178,18 @@
           <div class="monitor-empty"><p>Loading mailboxes…</p></div>
         </div>
         <p class="fineprint monitor-fineprint">
-          Mantra-X requests <b>read-only</b> Gmail access (gmail.readonly) — it never sends, deletes or modifies mail.
-          E-mail text is scored locally by the ML baseline; suspicious messages are sent to the configured AI model and
-          their domains to VirusTotal. While the Google Cloud app is in <b>Testing</b> mode, refresh tokens expire after
-          7 days and only added test users can connect — reconnect when the card asks you to.
+          Mantra-X requests Gmail <b>modify</b> access (gmail.modify) so you can trash, mark spam and block senders
+          from this dashboard. It never sends mail. Mailboxes connected under the old read-only consent keep
+          working for scanning — reconnect them to enable actions. E-mail text is scored locally by the ML baseline;
+          suspicious messages are sent to the configured AI model and their domains to VirusTotal. While the Google
+          Cloud app is in <b>Testing</b> mode, refresh tokens expire after 7 days and only added test users can
+          connect — reconnect when the card asks you to.
         </p>
+        <div id="blockedPanel" class="hidden">
+          <h3 style="margin:16px 0 6px;font-size:13px">Blocked senders</h3>
+          <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Future mail from these senders is automatically trashed. Unblock to restore normal delivery.</p>
+          <div id="blockedList" class="blocked-list"></div>
+        </div>
       </section>
 
       <section class="panel monitor-panel" aria-label="Monitored inbox">
@@ -200,6 +207,13 @@
             </div>
             <button id="refreshMonitorBtn" class="btn ghost small" type="button">Refresh</button>
           </div>
+        </div>
+        <div id="bulkBar" class="bulk-bar" role="toolbar" aria-label="Bulk actions">
+          <span id="bulkCount">0 selected</span>
+          <button class="btn small" type="button" data-bulk="trash">🗑 Trash selected</button>
+          <button class="btn small" type="button" data-bulk="spam">🚫 Mark spam</button>
+          <button class="btn small danger" type="button" data-bulk="block">⛔ Block senders</button>
+          <button class="btn ghost small" type="button" id="bulkClear">Clear</button>
         </div>
         <div id="scannedList" class="scanned-list"></div>
       </section>

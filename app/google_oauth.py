@@ -27,8 +27,18 @@ SCOPES = [
     "openid",
     "email",
     "profile",
-    "https://www.googleapis.com/auth/gmail.readonly",
+    # gmail.modify covers read + trash/labels; gmail.settings.basic is required
+    # by the Filters API used for "block sender". Existing read-only mailboxes
+    # keep working for scanning but get a reconnect prompt for these actions.
+    "https://www.googleapis.com/auth/gmail.modify",
+    "https://www.googleapis.com/auth/gmail.settings.basic",
 ]
+
+MODIFY_SCOPE = "https://www.googleapis.com/auth/gmail.modify"
+
+
+def has_modify_scope(granted: str | None) -> bool:
+    return MODIFY_SCOPE in (granted or "")
 
 # One-time OAuth state values (CSRF protection). Single-process app, so memory is enough.
 _pending_states: dict[str, float] = {}

@@ -127,6 +127,8 @@ class MailboxInfo(BaseModel):
     flagged_count: int = 0
     scanning: bool = False
     progress: ScanProgress | None = None
+    granted_scopes: str = ""
+    can_act: bool = False
 
 
 class ScannedItem(BaseModel):
@@ -145,3 +147,5 @@ class ScannedItem(BaseModel):
     analysis_id: int | None = None
     ai_used: bool = False
     scanned_at: str = ""
+    action_status: str = ""
+    acted_at: str | None = None

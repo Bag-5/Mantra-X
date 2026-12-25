@@ -1,0 +1,166 @@
+  [cyber] oh-my-posh not found - falling back to plain prompt
+
+
+  [38;2;0;255;156m  ___ ___  __   _____ _____   __ __      _____ ___ _  _____ ___   [0m
+  [38;2;125;249;255m | _ ) __| \ \ / / __| _ \ \ / / \ \    / /_ _/ __| |/ / __|   \ [0m
+  [38;2;255;59;59m | _ \ _|   \ V /| _||   /\ V /   \ \/\/ / | | (__| ' <| _|| |) |[0m
+  [38;2;0;255;156m |___/___|   \_/ |___|_|_\ |_|     \_/\_/ |___\___|_|\_\___|___/ [0m
+
+  [38;2;125;249;255m:: SECURE TERMINAL NODE :: v2.77 :: 2026-12-24 22:58:40 ::[0m
+
+
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[......................] 0%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#.....................] 6%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[##....................] 11%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[####..................] 17%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#####.................] 22%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[######................] 28%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#######...............] 33%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#########.............] 39%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[##########............] 44%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[###########...........] 50%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[############..........] 56%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#############.........] 61%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[###############.......] 67%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[################......] 72%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#################.....] 78%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[##################....] 83%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[####################..] 89%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#####################.] 94%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[######################] 100%[0m
+
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[......................] 0%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#.....................] 6%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[##....................] 11%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[####..................] 17%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#####.................] 22%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[######................] 28%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#######...............] 33%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#########.............] 39%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[##########............] 44%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[###########...........] 50%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[############..........] 56%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#############.........] 61%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[###############.......] 67%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[################......] 72%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#################.....] 78%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[##################....] 83%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[####################..] 89%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#####################.] 94%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[######################] 100%[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m|[0m [38;2;125;249;255mauth        localhost identity handshake[0m  [38;2;0;255;156mOK[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m|[0m [38;2;125;249;255mcrypt       session keys rotated[0m   [38;2;0;255;156mOK[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m|[0m [38;2;125;249;255mnet         packet filter integrity[0m  [38;2;0;255;156mOK[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m|[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  [38;2;0;255;156mOK[0m
+  [38;2;0;255;156m|[0m [38;2;183;255;0mt[0m[38;2;183;255;0me[0m[38;2;183;255;0ml[0m[38;2;183;255;0me[0m[38;2;183;255;0mm[0m[38;2;183;255;0me[0m[38;2;183;255;0mt[0m[38;2;183;255;0mr[0m[38;2;183;255;0my[0m[38;2;183;255;0m [0m[38;2;183;255;0m [0m[38;2;183;255;0m [0m[38;2;183;255;0md[0m[38;2;183;255;0ma[0m[38;2;183;255;0mr[0m[38;2;183;255;0mk[0m[38;2;183;255;0m-[0m[38;2;183;255;0mm[0m[38;2;183;255;0mo[0m[38;2;183;255;0md[0m[38;2;183;255;0me[0m[38;2;183;255;0m [0m[38;2;183;255;0mo[0m[38;2;183;255;0mb[0m[38;2;183;255;0ms[0m[38;2;183;255;0me[0m[38;2;183;255;0mr[0m[38;2;183;255;0mv[0m[38;2;183;255;0me[0m[38;2;183;255;0mr[0m[38;2;183;255;0m [0m[38;2;183;255;0ml[0m[38;2;183;255;0mi[0m[38;2;183;255;0mn[0m[38;2;183;255;0mk[0m[38;2;183;255;0m [0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m [0m[38;2;183;255;0mL[0m[38;2;183;255;0mO[0m[38;2;183;255;0mC[0m[38;2;183;255;0mK[0m[38;2;183;255;0mE[0m[38;2;183;255;0mD[0m
+
+  [38;2;0;255;156m[ACCESS GRANTED][0m  back, operator.[0m
+   activity is logged. All keystrokes are witnessed.[0m
+
+959 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+960 INFO: Python: 3.13.14
+1118 INFO: Platform: Windows-11-10.0.26200-SP0
+1119 INFO: Python environment: C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\.venv
+1121 INFO: wrote C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\mantra-x-api.spec
+1131 INFO: Removing temporary files and cleaning cache in C:\Users\Bag-5\AppData\Local\pyinstaller
+7023 WARNING: Failed to collect submodules for 'sklearn.externals.array_api_compat.torch' because importing 'sklearn.externals.array_api_compat.torch' raised: ModuleNotFoundError: No module named 'torch'
+17982 INFO: Module search paths (PYTHONPATH):
+["C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X",
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python313.zip',
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\DLLs',
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\Lib',
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12',
+ "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv",
+ "C:\\Users\\Bag-5\\Downloads\\Juliet's Final "
+ 'Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages',
+ "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\packaging"]
+19613 INFO: Appending 'binaries' from .spec
+19615 INFO: Appending 'datas' from .spec
+19844 INFO: checking Analysis
+19849 INFO: Building Analysis because Analysis-00.toc is non existent
+19850 INFO: Looking for Python shared library...
+19850 INFO: Using Python shared library: C:\Users\Bag-5\.workbuddy-ai\binaries\python\versions\3.13.12\python313.dll
+19853 INFO: Running Analysis Analysis-00.toc
+19854 INFO: Target bytecode optimization level: 0
+19856 INFO: Initializing module dependency graph...
+19878 INFO: Initializing module graph hook caches...
+20159 INFO: Analyzing modules for base_library.zip ...
+28196 INFO: Processing standard module hook 'hook-encodings.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+29905 INFO: Processing standard module hook 'hook-math.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+36828 INFO: Processing standard module hook 'hook-pickle.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+45691 INFO: Processing standard module hook 'hook-heapq.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+47485 INFO: Caching module dependency graph...
+47988 INFO: Analyzing C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\run_service.py
+48008 INFO: Processing standard module hook 'hook-uvicorn.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+50263 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+50831 INFO: Processing standard module hook 'hook-xml.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+51738 INFO: Processing standard module hook 'hook-sysconfig.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+51755 INFO: Processing standard module hook 'hook-_ctypes.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+57317 INFO: Processing standard module hook 'hook-platform.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+60950 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+60955 INFO: SetuptoolsInfo: initializing cached setuptools info...
+65417 INFO: Processing standard module hook 'hook-difflib.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+66163 INFO: Processing standard module hook 'hook-webbrowser.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+67390 INFO: Processing standard module hook 'hook-websockets.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+71862 INFO: Processing standard module hook 'hook-anyio.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+74679 INFO: Processing standard module hook 'hook-pydantic.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+76781 INFO: Processing standard module hook 'hook-zoneinfo.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+80720 INFO: Processing standard module hook 'hook-opentelemetry.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+81498 INFO: Processing standard module hook 'hook-sqlite3.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+96885 INFO: Processing standard module hook 'hook-certifi.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+104614 INFO: Processing standard module hook 'hook-cryptography.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+138080 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+138382 INFO: Processing standard module hook 'hook-cloudpickle.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+139689 INFO: Processing standard module hook 'hook-numpy.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"

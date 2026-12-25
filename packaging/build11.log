@@ -1,0 +1,609 @@
+  [cyber] oh-my-posh not found - falling back to plain prompt
+
+
+  [38;2;0;255;156m  ___ ___  __   _____ _____   __ __      _____ ___ _  _____ ___   [0m
+  [38;2;125;249;255m | _ ) __| \ \ / / __| _ \ \ / / \ \    / /_ _/ __| |/ / __|   \ [0m
+  [38;2;255;59;59m | _ \ _|   \ V /| _||   /\ V /   \ \/\/ / | | (__| ' <| _|| |) |[0m
+  [38;2;0;255;156m |___/___|   \_/ |___|_|_\ |_|     \_/\_/ |___\___|_|\_\___|___/ [0m
+
+  [38;2;125;249;255m:: SECURE TERMINAL NODE :: v2.77 :: 2026-12-25 01:28:39 ::[0m
+
+
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[......................] 0%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#.....................] 6%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[##....................] 11%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[####..................] 17%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#####.................] 22%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[######................] 28%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#######...............] 33%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#########.............] 39%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[##########............] 44%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[###########...........] 50%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[############..........] 56%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#############.........] 61%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[###############.......] 67%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[################......] 72%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#################.....] 78%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[##################....] 83%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[####################..] 89%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[#####################.] 94%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        kernel introspection [0m[38;2;0;255;156m[######################] 100%[0m
+
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[......................] 0%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#.....................] 6%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[##....................] 11%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[####..................] 17%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#####.................] 22%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[######................] 28%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#######...............] 33%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#########.............] 39%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[##########............] 44%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[###########...........] 50%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[############..........] 56%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#############.........] 61%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[###############.......] 67%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[################......] 72%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#################.....] 78%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[##################....] 83%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[####################..] 89%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[#####################.] 94%[0m
+  [38;2;0;255;156m|[0m [38;2;125;249;255minit        entropy pool seeding [0m[38;2;0;255;156m[######################] 100%[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mauth        localhost identity handshake[0m  
+  [38;2;0;255;156m|[0m [38;2;125;249;255mauth        localhost identity handshake[0m  [38;2;0;255;156mOK[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m?[0m [38;2;125;249;255mcrypt       session keys rotated[0m   
+  [38;2;0;255;156m|[0m [38;2;125;249;255mcrypt       session keys rotated[0m   [38;2;0;255;156mOK[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mnet         packet filter integrity[0m  
+  [38;2;0;255;156m|[0m [38;2;125;249;255mnet         packet filter integrity[0m  [38;2;0;255;156mOK[0m
+
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m?[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  
+  [38;2;0;255;156m|[0m [38;2;125;249;255mfirewall    perimeter watch active[0m  [38;2;0;255;156mOK[0m
+  [38;2;0;255;156m|[0m [38;2;183;255;0mt[0m[38;2;183;255;0me[0m[38;2;183;255;0ml[0m[38;2;183;255;0me[0m[38;2;183;255;0mm[0m[38;2;183;255;0me[0m[38;2;183;255;0mt[0m[38;2;183;255;0mr[0m[38;2;183;255;0my[0m[38;2;183;255;0m [0m[38;2;183;255;0m [0m[38;2;183;255;0m [0m[38;2;183;255;0md[0m[38;2;183;255;0ma[0m[38;2;183;255;0mr[0m[38;2;183;255;0mk[0m[38;2;183;255;0m-[0m[38;2;183;255;0mm[0m[38;2;183;255;0mo[0m[38;2;183;255;0md[0m[38;2;183;255;0me[0m[38;2;183;255;0m [0m[38;2;183;255;0mo[0m[38;2;183;255;0mb[0m[38;2;183;255;0ms[0m[38;2;183;255;0me[0m[38;2;183;255;0mr[0m[38;2;183;255;0mv[0m[38;2;183;255;0me[0m[38;2;183;255;0mr[0m[38;2;183;255;0m [0m[38;2;183;255;0ml[0m[38;2;183;255;0mi[0m[38;2;183;255;0mn[0m[38;2;183;255;0mk[0m[38;2;183;255;0m [0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m.[0m[38;2;183;255;0m [0m[38;2;183;255;0mL[0m[38;2;183;255;0mO[0m[38;2;183;255;0mC[0m[38;2;183;255;0mK[0m[38;2;183;255;0mE[0m[38;2;183;255;0mD[0m
+
+  [38;2;0;255;156m[ACCESS GRANTED][0m  back, operator.[0m
+   activity is logged. All keystrokes are witnessed.[0m
+
+413 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+414 INFO: Python: 3.13.14
+492 INFO: Platform: Windows-11-10.0.26200-SP0
+492 INFO: Python environment: C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\.venv
+493 INFO: wrote C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\mantra-x-api.spec
+502 INFO: Removing temporary files and cleaning cache in C:\Users\Bag-5\AppData\Local\pyinstaller
+4411 WARNING: Failed to collect submodules for 'sklearn.externals.array_api_compat.torch' because importing 'sklearn.externals.array_api_compat.torch' raised: ModuleNotFoundError: No module named 'torch'
+10673 INFO: Module search paths (PYTHONPATH):
+["C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X",
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python313.zip',
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\DLLs',
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\Lib',
+ 'C:\\Users\\Bag-5\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12',
+ "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv",
+ "C:\\Users\\Bag-5\\Downloads\\Juliet's Final "
+ 'Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages',
+ "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\packaging"]
+11708 INFO: Appending 'binaries' from .spec
+11708 INFO: Appending 'datas' from .spec
+11777 INFO: checking Analysis
+11777 INFO: Building Analysis because Analysis-00.toc is non existent
+11777 INFO: Looking for Python shared library...
+11777 INFO: Using Python shared library: C:\Users\Bag-5\.workbuddy-ai\binaries\python\versions\3.13.12\python313.dll
+11777 INFO: Running Analysis Analysis-00.toc
+11777 INFO: Target bytecode optimization level: 0
+11777 INFO: Initializing module dependency graph...
+11784 INFO: Initializing module graph hook caches...
+11824 INFO: Analyzing modules for base_library.zip ...
+14626 INFO: Processing standard module hook 'hook-encodings.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+16330 INFO: Processing standard module hook 'hook-math.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+20233 INFO: Processing standard module hook 'hook-pickle.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+22691 INFO: Processing standard module hook 'hook-heapq.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+24253 INFO: Caching module dependency graph...
+24435 INFO: Analyzing C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\run_service.py
+24440 INFO: Processing standard module hook 'hook-uvicorn.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+26996 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+27752 INFO: Processing standard module hook 'hook-xml.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+28889 INFO: Processing standard module hook 'hook-sysconfig.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+28904 INFO: Processing standard module hook 'hook-_ctypes.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+32396 INFO: Processing standard module hook 'hook-platform.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+32912 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+32914 INFO: SetuptoolsInfo: initializing cached setuptools info...
+35179 INFO: Processing standard module hook 'hook-difflib.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+35556 INFO: Processing standard module hook 'hook-webbrowser.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+36483 INFO: Processing standard module hook 'hook-websockets.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+39222 INFO: Processing standard module hook 'hook-anyio.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+43085 INFO: Processing standard module hook 'hook-pydantic.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+45123 INFO: Processing standard module hook 'hook-zoneinfo.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+47802 INFO: Processing standard module hook 'hook-opentelemetry.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+48520 INFO: Processing standard module hook 'hook-sqlite3.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+49724 INFO: Processing standard module hook 'hook-certifi.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+50680 INFO: Processing standard module hook 'hook-cryptography.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+55792 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+56733 INFO: Processing standard module hook 'hook-cloudpickle.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+58549 INFO: Processing standard module hook 'hook-numpy.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+65381 INFO: Analyzing hidden import 'sklearn'
+65388 INFO: Processing standard module hook 'hook-sklearn.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+66451 INFO: Processing standard module hook 'hook-sklearn.utils.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+66659 INFO: Processing standard module hook 'hook-scipy.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+73410 INFO: Processing standard module hook 'hook-pycparser.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+73972 INFO: Processing standard module hook 'hook-setuptools.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+74042 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+74167 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+74168 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+74191 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+74192 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+74567 INFO: Processing standard module hook 'hook-_osx_support.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+74596 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+75250 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+75252 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+75270 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+75271 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+76333 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+76334 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+77864 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+77865 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+80500 INFO: Processing standard module hook 'hook-scipy.linalg.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+80842 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+84251 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+85543 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+87961 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+89489 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+91514 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+92764 INFO: Processing standard module hook 'hook-narwhals.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+92870 INFO: Processing standard module hook 'hook-pandas.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+102492 INFO: Processing standard module hook 'hook-pandas.io.formats.style.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+115345 INFO: Processing standard module hook 'hook-pandas.plotting.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+118695 INFO: Processing standard module hook 'hook-dateutil.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+129674 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+129782 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+132691 INFO: Processing standard module hook 'hook-pandas.io.clipboard.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+139499 INFO: Processing standard module hook 'hook-sklearn.externals.array_api_compat.numpy.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+139604 INFO: Processing standard module hook 'hook-sklearn.externals.array_api_compat.cupy.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+139641 INFO: Processing standard module hook 'hook-sklearn.externals.array_api_compat.torch.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+139820 INFO: Processing standard module hook 'hook-sklearn.externals.array_api_compat.dask.array.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+140644 INFO: Processing standard module hook 'hook-sklearn.metrics.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+147533 INFO: Processing standard module hook 'hook-sklearn.metrics.cluster.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+147732 INFO: Processing standard module hook 'hook-sklearn.metrics.pairwise.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+148233 INFO: Processing standard module hook 'hook-sklearn.cluster.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+148773 INFO: Processing standard module hook 'hook-sklearn.neighbors.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+149069 INFO: Processing standard module hook 'hook-sklearn.linear_model.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+154152 INFO: Analyzing hidden import 'sklearn._build_utils'
+154153 INFO: Analyzing hidden import 'sklearn._build_utils.tempita'
+154159 INFO: Analyzing hidden import 'sklearn._build_utils.version'
+154163 INFO: Analyzing hidden import 'sklearn._cyutility'
+154163 INFO: Analyzing hidden import 'sklearn._loss.tests'
+154165 INFO: Analyzing hidden import 'sklearn._loss.tests.test_link'
+154176 INFO: Analyzing hidden import 'sklearn._loss.tests.test_loss'
+154303 INFO: Analyzing hidden import 'sklearn._min_dependencies'
+154309 INFO: Analyzing hidden import 'sklearn.calibration'
+154385 INFO: Analyzing hidden import 'sklearn.callback._testing'
+154386 INFO: Analyzing hidden import 'sklearn.callback._testing.callbacks'
+154402 INFO: Analyzing hidden import 'sklearn.callback._testing.estimators'
+154429 INFO: Analyzing hidden import 'sklearn.callback.tests'
+154431 INFO: Analyzing hidden import 'sklearn.callback.tests.conftest'
+154433 INFO: Analyzing hidden import 'sklearn.callback.tests.test_callback_context'
+154481 INFO: Analyzing hidden import 'sklearn.callback.tests.test_callback_metadata_routing'
+154495 INFO: Analyzing hidden import 'sklearn.callback.tests.test_callback_support'
+154513 INFO: Analyzing hidden import 'sklearn.callback.tests.test_pickle'
+154598 INFO: Processing standard module hook 'hook-PIL.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+155096 INFO: Processing standard module hook 'hook-PIL.Image.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+156700 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+157414 INFO: Processing standard module hook 'hook-scipy.io.matlab.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+158630 INFO: Analyzing hidden import 'sklearn.callback.tests.test_progressbar'
+158915 INFO: Analyzing hidden import 'sklearn.callback.tests.test_scoring_monitor'
+159000 INFO: Analyzing hidden import 'sklearn.callback.tests.test_transport'
+159048 INFO: Analyzing hidden import 'sklearn.cluster._hdbscan.tests'
+159050 INFO: Analyzing hidden import 'sklearn.cluster._hdbscan.tests.test_reachibility'
+159059 INFO: Analyzing hidden import 'sklearn.cluster.tests'
+159062 INFO: Analyzing hidden import 'sklearn.cluster.tests.common'
+159066 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_affinity_propagation'
+159114 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_bicluster'
+159152 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_birch'
+159183 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_bisect_k_means'
+159203 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_dbscan'
+159268 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_feature_agglomeration'
+159279 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_hdbscan'
+159340 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_hierarchical'
+159487 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_k_means'
+159651 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_mean_shift'
+159676 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_optics'
+159754 INFO: Analyzing hidden import 'sklearn.cluster.tests.test_spectral'
+159793 INFO: Analyzing hidden import 'sklearn.compose.tests'
+159794 INFO: Analyzing hidden import 'sklearn.compose.tests.test_column_transformer'
+160486 INFO: Analyzing hidden import 'sklearn.compose.tests.test_target'
+160564 INFO: Analyzing hidden import 'sklearn.conftest'
+160621 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+160623 INFO: Setuptools: 'platformdirs' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.platformdirs'!
+160745 INFO: Analyzing hidden import 'sklearn.covariance.tests'
+160746 INFO: Analyzing hidden import 'sklearn.covariance.tests.test_covariance'
+161040 INFO: Processing standard module hook 'hook-sklearn.tree.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+163063 INFO: Analyzing hidden import 'sklearn.covariance.tests.test_elliptic_envelope'
+163069 INFO: Analyzing hidden import 'sklearn.covariance.tests.test_graphical_lasso'
+163100 INFO: Analyzing hidden import 'sklearn.covariance.tests.test_robust_covariance'
+163116 INFO: Analyzing hidden import 'sklearn.cross_decomposition.tests'
+163117 INFO: Analyzing hidden import 'sklearn.cross_decomposition.tests.test_pls'
+163188 INFO: Analyzing hidden import 'sklearn.datasets.data'
+163191 INFO: Analyzing hidden import 'sklearn.datasets.descr'
+163192 INFO: Analyzing hidden import 'sklearn.datasets.images'
+163194 INFO: Analyzing hidden import 'sklearn.datasets.tests'
+163195 INFO: Analyzing hidden import 'sklearn.datasets.tests.data'
+163197 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml'
+163199 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_1'
+163200 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_1119'
+163202 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_1590'
+163204 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_2'
+163205 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_292'
+163207 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_3'
+163208 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_40589'
+163210 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_40675'
+163211 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_40945'
+163213 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_40966'
+163215 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_42074'
+163216 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_42585'
+163219 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_561'
+163220 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_61'
+163222 INFO: Analyzing hidden import 'sklearn.datasets.tests.data.openml.id_62'
+163224 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_20news'
+163248 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_arff_parser'
+163260 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_base'
+163331 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_california_housing'
+163338 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_covtype'
+163346 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_kddcup99'
+163352 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_lfw'
+163368 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_olivetti_faces'
+163372 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_openml'
+163483 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_rcv1'
+163490 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_samples_generator'
+163570 INFO: Analyzing hidden import 'sklearn.datasets.tests.test_svmlight_format'
+163637 INFO: Analyzing hidden import 'sklearn.decomposition.tests'
+163638 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_dict_learning'
+163734 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_factor_analysis'
+163746 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_fastica'
+163797 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_incremental_pca'
+163838 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_kernel_pca'
+163883 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_nmf'
+163983 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_online_lda'
+164031 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_pca'
+164135 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_sparse_pca'
+164171 INFO: Analyzing hidden import 'sklearn.decomposition.tests.test_truncated_svd'
+164194 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests'
+164196 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_binning'
+164264 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_compare_lightgbm'
+164304 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_gradient_boosting'
+164488 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_grower'
+164552 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_histogram'
+164571 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_monotonic_constraints'
+164613 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_predictor'
+164633 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_splitting'
+164717 INFO: Analyzing hidden import 'sklearn.ensemble._hist_gradient_boosting.tests.test_warm_start'
+164738 INFO: Analyzing hidden import 'sklearn.ensemble.tests'
+164740 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_bagging'
+164844 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_base'
+164857 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_bootstrap'
+164865 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_common'
+164888 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_forest'
+165111 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_gradient_boosting'
+165279 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_iforest'
+165324 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_stacking'
+165407 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_voting'
+165484 INFO: Analyzing hidden import 'sklearn.ensemble.tests.test_weight_boosting'
+165541 INFO: Analyzing hidden import 'sklearn.experimental.enable_hist_gradient_boosting'
+165543 INFO: Analyzing hidden import 'sklearn.experimental.enable_iterative_imputer'
+165545 INFO: Analyzing hidden import 'sklearn.experimental.tests'
+165546 INFO: Analyzing hidden import 'sklearn.experimental.tests.test_enable_hist_gradient_boosting'
+165550 INFO: Analyzing hidden import 'sklearn.experimental.tests.test_enable_iterative_imputer'
+165554 INFO: Analyzing hidden import 'sklearn.experimental.tests.test_enable_successive_halving'
+165558 INFO: Analyzing hidden import 'sklearn.externals.array_api_compat.common._fft'
+165577 INFO: Analyzing hidden import 'sklearn.externals.array_api_compat.numpy.fft'
+165585 INFO: Analyzing hidden import 'sklearn.externals.array_api_extra._lib._backends'
+165592 INFO: Analyzing hidden import 'sklearn.externals.array_api_extra._lib._testing'
+165595 INFO: Analyzing hidden import 'sklearn.externals.conftest'
+165597 INFO: Analyzing hidden import 'sklearn.feature_extraction.tests'
+165599 INFO: Analyzing hidden import 'sklearn.feature_extraction.tests.test_dict_vectorizer'
+165621 INFO: Analyzing hidden import 'sklearn.feature_extraction.tests.test_feature_hasher'
+165652 INFO: Analyzing hidden import 'sklearn.feature_extraction.tests.test_image'
+165692 INFO: Analyzing hidden import 'sklearn.feature_extraction.tests.test_text'
+165829 INFO: Analyzing hidden import 'sklearn.feature_selection.tests'
+165831 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_base'
+165849 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_chi2'
+165859 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_feature_select'
+165948 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_from_model'
+166023 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_mutual_info'
+166059 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_rfe'
+166155 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_sequential'
+166183 INFO: Analyzing hidden import 'sklearn.feature_selection.tests.test_variance_threshold'
+166193 INFO: Analyzing hidden import 'sklearn.frozen.tests'
+166195 INFO: Analyzing hidden import 'sklearn.frozen.tests.test_frozen'
+166220 INFO: Analyzing hidden import 'sklearn.gaussian_process.tests'
+166222 INFO: Analyzing hidden import 'sklearn.gaussian_process.tests._mini_sequence_kernel'
+166229 INFO: Analyzing hidden import 'sklearn.gaussian_process.tests.test_gpc'
+166259 INFO: Analyzing hidden import 'sklearn.gaussian_process.tests.test_gpr'
+166330 INFO: Analyzing hidden import 'sklearn.gaussian_process.tests.test_kernels'
+166369 INFO: Analyzing hidden import 'sklearn.impute.tests'
+166370 INFO: Analyzing hidden import 'sklearn.impute.tests.test_base'
+166385 INFO: Analyzing hidden import 'sklearn.impute.tests.test_common'
+166404 INFO: Analyzing hidden import 'sklearn.impute.tests.test_impute'
+166608 INFO: Analyzing hidden import 'sklearn.impute.tests.test_knn'
+166672 INFO: Analyzing hidden import 'sklearn.inspection'
+166822 INFO: Analyzing hidden import 'sklearn.inspection._plot.tests'
+166824 INFO: Analyzing hidden import 'sklearn.inspection._plot.tests.test_boundary_decision_display'
+166908 INFO: Analyzing hidden import 'sklearn.inspection._plot.tests.test_plot_partial_dependence'
+166986 INFO: Analyzing hidden import 'sklearn.inspection.tests'
+166987 INFO: Analyzing hidden import 'sklearn.inspection.tests.test_partial_dependence'
+167376 INFO: Analyzing hidden import 'sklearn.inspection.tests.test_pd_utils'
+167381 INFO: Analyzing hidden import 'sklearn.inspection.tests.test_permutation_importance'
+167492 INFO: Analyzing hidden import 'sklearn.kernel_ridge'
+167504 INFO: Analyzing hidden import 'sklearn.linear_model._glm.tests'
+167505 INFO: Analyzing hidden import 'sklearn.linear_model._glm.tests.test_glm'
+167615 INFO: Analyzing hidden import 'sklearn.linear_model._glm.tests.test_newton_solver'
+167660 INFO: Analyzing hidden import 'sklearn.linear_model.tests'
+167661 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_base'
+167727 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_bayes'
+167762 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_common'
+167785 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_coordinate_descent'
+167950 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_huber'
+167966 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_least_angle'
+168027 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_linear_loss'
+168097 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_logistic'
+168347 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_omp'
+168372 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_perceptron'
+168382 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_quantile'
+168402 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_ransac'
+168440 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_ridge'
+168641 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_sag'
+168702 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_sgd'
+168953 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_sparse_coordinate_descent'
+169001 INFO: Analyzing hidden import 'sklearn.linear_model.tests.test_theil_sen'
+169042 INFO: Analyzing hidden import 'sklearn.manifold.tests'
+169044 INFO: Analyzing hidden import 'sklearn.manifold.tests.test_classical_mds'
+169054 INFO: Analyzing hidden import 'sklearn.manifold.tests.test_isomap'
+169093 INFO: Analyzing hidden import 'sklearn.manifold.tests.test_locally_linear'
+169116 INFO: Analyzing hidden import 'sklearn.manifold.tests.test_mds'
+169141 INFO: Analyzing hidden import 'sklearn.manifold.tests.test_spectral_embedding'
+169201 INFO: Analyzing hidden import 'sklearn.manifold.tests.test_t_sne'
+169314 INFO: Analyzing hidden import 'sklearn.metrics._pairwise_distances_reduction._datasets_pair'
+169315 INFO: Analyzing hidden import 'sklearn.metrics._pairwise_distances_reduction._middle_term_computer'
+169316 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests'
+169318 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests.test_common_curve_display'
+169415 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests.test_confusion_matrix_display'
+169461 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests.test_det_curve_display'
+169472 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests.test_precision_recall_display'
+169543 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests.test_predict_error_display'
+169560 INFO: Analyzing hidden import 'sklearn.metrics._plot.tests.test_roc_curve_display'
+169613 INFO: Analyzing hidden import 'sklearn.metrics.cluster.tests'
+169616 INFO: Analyzing hidden import 'sklearn.metrics.cluster.tests.test_bicluster'
+169626 INFO: Analyzing hidden import 'sklearn.metrics.cluster.tests.test_common'
+169924 INFO: Analyzing hidden import 'sklearn.metrics.cluster.tests.test_supervised'
+170001 INFO: Analyzing hidden import 'sklearn.metrics.cluster.tests.test_unsupervised'
+170050 INFO: Analyzing hidden import 'sklearn.metrics.tests.test_classification'
+170470 INFO: Analyzing hidden import 'sklearn.metrics.tests.test_pairwise'
+170696 INFO: Analyzing hidden import 'sklearn.metrics.tests.test_pairwise_distances_reduction'
+170846 INFO: Analyzing hidden import 'sklearn.metrics.tests.test_ranking'
+171169 INFO: Analyzing hidden import 'sklearn.metrics.tests.test_regression'
+171263 INFO: Analyzing hidden import 'sklearn.metrics.tests.test_score_objects'
+171452 INFO: Analyzing hidden import 'sklearn.mixture.tests'
+171453 INFO: Analyzing hidden import 'sklearn.mixture.tests.test_bayesian_mixture'
+171658 INFO: Analyzing hidden import 'sklearn.mixture.tests.test_mixture'
+171664 INFO: Analyzing hidden import 'sklearn.model_selection.tests'
+171666 INFO: Analyzing hidden import 'sklearn.model_selection.tests.common'
+171670 INFO: Analyzing hidden import 'sklearn.model_selection.tests.test_classification_threshold'
+171730 INFO: Analyzing hidden import 'sklearn.model_selection.tests.test_plot'
+171779 INFO: Analyzing hidden import 'sklearn.model_selection.tests.test_search'
+172095 INFO: Analyzing hidden import 'sklearn.model_selection.tests.test_split'
+172344 INFO: Analyzing hidden import 'sklearn.model_selection.tests.test_successive_halving'
+172426 INFO: Analyzing hidden import 'sklearn.model_selection.tests.test_validation'
+172706 INFO: Analyzing hidden import 'sklearn.neighbors._partition_nodes'
+172707 INFO: Analyzing hidden import 'sklearn.neighbors._quad_tree'
+172708 INFO: Analyzing hidden import 'sklearn.neighbors.tests'
+172710 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_ball_tree'
+172736 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_graph'
+172751 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_kd_tree'
+172768 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_kde'
+172796 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_lof'
+172840 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_nca'
+172904 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_nearest_centroid'
+172930 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_neighbors'
+173232 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_neighbors_pipeline'
+173256 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_neighbors_tree'
+173300 INFO: Analyzing hidden import 'sklearn.neighbors.tests.test_quad_tree'
+173321 INFO: Analyzing hidden import 'sklearn.neural_network.tests'
+173323 INFO: Analyzing hidden import 'sklearn.neural_network.tests.test_base'
+173331 INFO: Analyzing hidden import 'sklearn.neural_network.tests.test_mlp'
+173445 INFO: Analyzing hidden import 'sklearn.neural_network.tests.test_rbm'
+173470 INFO: Analyzing hidden import 'sklearn.neural_network.tests.test_stochastic_optimizers'
+173496 INFO: Analyzing hidden import 'sklearn.preprocessing.tests'
+173498 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_common'
+173524 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_data'
+173886 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_discretization'
+173948 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_encoders'
+174232 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_function_transformer'
+174285 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_label'
+174390 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_polynomial'
+174530 INFO: Analyzing hidden import 'sklearn.preprocessing.tests.test_target_encoder'
+174602 INFO: Analyzing hidden import 'sklearn.semi_supervised.tests'
+174604 INFO: Analyzing hidden import 'sklearn.semi_supervised.tests.test_label_propagation'
+174640 INFO: Analyzing hidden import 'sklearn.semi_supervised.tests.test_self_training'
+174980 INFO: Analyzing hidden import 'sklearn.svm._newrand'
+174981 INFO: Analyzing hidden import 'sklearn.svm.tests'
+174984 INFO: Analyzing hidden import 'sklearn.svm.tests.test_bounds'
+175003 INFO: Analyzing hidden import 'sklearn.svm.tests.test_sparse'
+175225 INFO: Analyzing hidden import 'sklearn.tests.test_base'
+175351 INFO: Analyzing hidden import 'sklearn.tests.test_build'
+175360 INFO: Analyzing hidden import 'sklearn.tests.test_calibration'
+175521 INFO: Analyzing hidden import 'sklearn.tests.test_check_build'
+175524 INFO: Analyzing hidden import 'sklearn.tests.test_common'
+175563 INFO: Analyzing hidden import 'sklearn.tests.test_config'
+175585 INFO: Analyzing hidden import 'sklearn.tests.test_discriminant_analysis'
+175677 INFO: Analyzing hidden import 'sklearn.tests.test_docstring_parameters'
+175712 INFO: Analyzing hidden import 'sklearn.tests.test_docstring_parameters_consistency'
+175720 INFO: Analyzing hidden import 'sklearn.tests.test_docstrings'
+175739 INFO: Analyzing hidden import 'sklearn.tests.test_dummy'
+175827 INFO: Analyzing hidden import 'sklearn.tests.test_init'
+175830 INFO: Analyzing hidden import 'sklearn.tests.test_isotonic'
+175890 INFO: Analyzing hidden import 'sklearn.tests.test_kernel_approximation'
+175954 INFO: Analyzing hidden import 'sklearn.tests.test_kernel_ridge'
+175968 INFO: Analyzing hidden import 'sklearn.tests.test_metadata_routing'
+176110 INFO: Analyzing hidden import 'sklearn.tests.test_metaestimators'
+176141 INFO: Analyzing hidden import 'sklearn.tests.test_metaestimators_metadata_routing'
+176212 INFO: Analyzing hidden import 'sklearn.tests.test_min_dependencies_consistency'
+176231 INFO: Analyzing hidden import 'sklearn.tests.test_multiclass'
+176355 INFO: Analyzing hidden import 'sklearn.tests.test_multioutput'
+176459 INFO: Analyzing hidden import 'sklearn.tests.test_naive_bayes'
+176584 INFO: Analyzing hidden import 'sklearn.tests.test_public_functions'
+176604 INFO: Analyzing hidden import 'sklearn.tests.test_random_projection'
+176654 INFO: Analyzing hidden import 'sklearn.tree._partitioner'
+176654 INFO: Analyzing hidden import 'sklearn.tree.tests.test_export'
+176695 INFO: Analyzing hidden import 'sklearn.tree.tests.test_fenwick'
+176703 INFO: Analyzing hidden import 'sklearn.tree.tests.test_monotonic_tree'
+176758 INFO: Analyzing hidden import 'sklearn.tree.tests.test_reingold_tilford'
+176766 INFO: Analyzing hidden import 'sklearn.tree.tests.test_split'
+176806 INFO: Analyzing hidden import 'sklearn.tree.tests.test_swap'
+176813 INFO: Analyzing hidden import 'sklearn.utils._cython_blas'
+176814 INFO: Analyzing hidden import 'sklearn.utils._repr_html.tests'
+176816 INFO: Analyzing hidden import 'sklearn.utils._repr_html.tests.test_attributes'
+176830 INFO: Analyzing hidden import 'sklearn.utils._repr_html.tests.test_estimator'
+176885 INFO: Analyzing hidden import 'sklearn.utils._repr_html.tests.test_features'
+176915 INFO: Analyzing hidden import 'sklearn.utils._repr_html.tests.test_js'
+176945 INFO: Analyzing hidden import 'sklearn.utils._repr_html.tests.test_params'
+176962 INFO: Analyzing hidden import 'sklearn.utils._sorting'
+176963 INFO: Analyzing hidden import 'sklearn.utils._typedefs'
+176964 INFO: Analyzing hidden import 'sklearn.utils._vector_sentinel'
+176965 INFO: Analyzing hidden import 'sklearn.utils._weight_vector'
+176966 INFO: Analyzing hidden import 'sklearn.utils.tests'
+176967 INFO: Analyzing hidden import 'sklearn.utils.tests.test_arpack'
+176971 INFO: Analyzing hidden import 'sklearn.utils.tests.test_array_api'
+177116 INFO: Analyzing hidden import 'sklearn.utils.tests.test_arrayfuncs'
+177121 INFO: Analyzing hidden import 'sklearn.utils.tests.test_bitset'
+177128 INFO: Analyzing hidden import 'sklearn.utils.tests.test_bunch'
+177132 INFO: Analyzing hidden import 'sklearn.utils.tests.test_chunking'
+177139 INFO: Analyzing hidden import 'sklearn.utils.tests.test_class_weight'
+177164 INFO: Analyzing hidden import 'sklearn.utils.tests.test_cython_blas'
+177183 INFO: Analyzing hidden import 'sklearn.utils.tests.test_dataframe'
+177189 INFO: Analyzing hidden import 'sklearn.utils.tests.test_deprecation'
+177198 INFO: Analyzing hidden import 'sklearn.utils.tests.test_encode'
+177219 INFO: Analyzing hidden import 'sklearn.utils.tests.test_estimator_checks'
+177337 INFO: Analyzing hidden import 'sklearn.utils.tests.test_extmath'
+177421 INFO: Analyzing hidden import 'sklearn.utils.tests.test_fast_dict'
+177428 INFO: Analyzing hidden import 'sklearn.utils.tests.test_fixes'
+177442 INFO: Analyzing hidden import 'sklearn.utils.tests.test_graph'
+177450 INFO: Analyzing hidden import 'sklearn.utils.tests.test_indexing'
+177512 INFO: Analyzing hidden import 'sklearn.utils.tests.test_mask'
+177514 INFO: Analyzing hidden import 'sklearn.utils.tests.test_metaestimators'
+177520 INFO: Analyzing hidden import 'sklearn.utils.tests.test_missing'
+177523 INFO: Analyzing hidden import 'sklearn.utils.tests.test_mocking'
+177540 INFO: Analyzing hidden import 'sklearn.utils.tests.test_multiclass'
+177594 INFO: Analyzing hidden import 'sklearn.utils.tests.test_murmurhash'
+177602 INFO: Analyzing hidden import 'sklearn.utils.tests.test_openmp_helpers'
+177615 INFO: Analyzing hidden import 'sklearn.utils.tests.test_optimize'
+177636 INFO: Analyzing hidden import 'sklearn.utils.tests.test_parallel'
+177654 INFO: Analyzing hidden import 'sklearn.utils.tests.test_param_validation'
+177703 INFO: Analyzing hidden import 'sklearn.utils.tests.test_plotting'
+177747 INFO: Analyzing hidden import 'sklearn.utils.tests.test_pprint'
+177792 INFO: Analyzing hidden import 'sklearn.utils.tests.test_random'
+177815 INFO: Analyzing hidden import 'sklearn.utils.tests.test_response'
+177851 INFO: Analyzing hidden import 'sklearn.utils.tests.test_seq_dataset'
+177867 INFO: Analyzing hidden import 'sklearn.utils.tests.test_set_output'
+177921 INFO: Analyzing hidden import 'sklearn.utils.tests.test_shortest_path'
+177930 INFO: Analyzing hidden import 'sklearn.utils.tests.test_show_versions'
+177936 INFO: Analyzing hidden import 'sklearn.utils.tests.test_sorting'
+177947 INFO: Analyzing hidden import 'sklearn.utils.tests.test_sparse'
+177960 INFO: Analyzing hidden import 'sklearn.utils.tests.test_sparsefuncs'
+178090 INFO: Analyzing hidden import 'sklearn.utils.tests.test_stats'
+178138 INFO: Analyzing hidden import 'sklearn.utils.tests.test_tags'
+178158 INFO: Analyzing hidden import 'sklearn.utils.tests.test_testing'
+178231 INFO: Analyzing hidden import 'sklearn.utils.tests.test_typedefs'
+178237 INFO: Analyzing hidden import 'sklearn.utils.tests.test_unique'
+178246 INFO: Analyzing hidden import 'sklearn.utils.tests.test_user_interface'
+178255 INFO: Analyzing hidden import 'sklearn.utils.tests.test_validation'
+178507 INFO: Analyzing hidden import 'sklearn.utils.tests.test_weight_vector'
+178510 INFO: Processing module hooks (post-graph stage)...
+179103 WARNING: Hidden import "pycparser.lextab" not found!
+179103 WARNING: Hidden import "pycparser.yacctab" not found!
+179460 WARNING: Hidden import "sklearn.utils._heap" not found!
+179932 WARNING: Hidden import "jinja2" not found!
+180613 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks"
+180754 WARNING: Hidden import "scipy.special._cdflib" not found!
+180842 INFO: Processing standard module hook 'hook-tzdata.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+182020 INFO: Performing binary vs. data reclassification (1654 entries)
+182808 INFO: Looking for ctypes DLLs
+184425 INFO: Analyzing run-time hooks ...
+184529 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks"
+184597 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks"
+184614 INFO: Including run-time hook 'pyi_rth_setuptools.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks"
+184626 INFO: Including run-time hook 'pyi_rth_inspect.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks"
+184640 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
+185627 INFO: Creating base_library.zip...
+185792 INFO: Looking for dynamic libraries
+194247 INFO: Extra DLL search directories (AddDllDirectory): ["C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\pandas.libs", "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\numpy.libs", "C:\\Users\\Bag-5\\Downloads\\Juliet's Final Year\\Main\\Mantra-X\\.venv\\Lib\\site-packages\\scipy.libs"]
+194248 INFO: Extra DLL search directories (PATH): []
+198621 INFO: Warnings written to C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\build\mantra-x-api\warn-mantra-x-api.txt
+199134 INFO: Graph cross-reference written to C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\build\mantra-x-api\xref-mantra-x-api.html
+199732 INFO: checking PYZ
+199732 INFO: Building PYZ because PYZ-00.toc is non existent
+199732 INFO: Building PYZ (ZlibArchive) C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\build\mantra-x-api\PYZ-00.pyz
+205211 INFO: Building PYZ (ZlibArchive) C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\build\mantra-x-api\PYZ-00.pyz completed successfully.
+205324 INFO: checking PKG
+205325 INFO: Building PKG because PKG-00.toc is non existent
+205325 INFO: Building PKG (CArchive) mantra-x-api.pkg
+205388 INFO: Building PKG (CArchive) mantra-x-api.pkg completed successfully.
+205390 INFO: Bootloader C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+205390 INFO: checking EXE
+205390 INFO: Building EXE because EXE-00.toc is non existent
+205390 INFO: Building EXE from EXE-00.toc
+205391 INFO: Copying bootloader EXE to C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\build\mantra-x-api\mantra-x-api.exe
+205419 INFO: Copying icon to EXE
+205433 INFO: Copying 0 resources to EXE
+205433 INFO: Embedding manifest in EXE
+205444 INFO: Appending PKG archive to EXE
+205478 INFO: Fixing EXE headers
+205725 INFO: Building EXE from EXE-00.toc completed successfully.
+205850 INFO: checking COLLECT
+205850 INFO: Building COLLECT because COLLECT-00.toc is non existent
+205851 INFO: Removing dir C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\dist\mantra-x-api
+206746 INFO: Building COLLECT COLLECT-00.toc
+209837 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+209909 INFO: Build complete! The results are available in: C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\dist
+Frozen backend: C:\Users\Bag-5\Downloads\Juliet's Final Year\Main\Mantra-X\packaging\dist\mantra-x-api\mantra-x-api.exe

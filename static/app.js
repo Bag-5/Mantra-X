@@ -22,6 +22,7 @@
     busy: false, current: null, samples: [], history: [],
     tab: "manual", mailboxes: [], scanned: [], filter: "all",
     monitorTimer: null, monitorBusy: false, detailOpen: false, googleConfigured: null,
+    selected: new Set(), blocked: [], lastAction: null,
   };
 
   // ---------- theme (System / Light / Dark) ----------
@@ -395,10 +396,18 @@
 
   // ---------- toast ----------
   let toastTimer = null;
-  function showToast(message, tone = "info", duration = 4800) {
+  function showToast(message, tone = "info", duration = 4800, action = null) {
     const el = $("toast");
     if (!el) return;
     el.textContent = message;
+    if (action) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = action.label;
+      btn.style.cssText = "margin-left:10px;font-weight:700;text-decoration:underline;background:none;border:none;color:inherit;cursor:pointer";
+      btn.addEventListener("click", () => { el.className = "toast"; action.fn(); });
+      el.appendChild(btn);
+    }
     el.className = `toast show ${tone}`;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.className = "toast"; }, duration);
@@ -519,14 +528,21 @@
     state.monitorBusy = true;
     try {
       const query = state.filter === "all" ? "" : `&verdict=${encodeURIComponent(state.filter)}`;
-      const [mailboxes, scanned] = await Promise.all([
+      const [mailboxes, scanned, blocked] = await Promise.all([
         api("/api/mailboxes"),
         api(`/api/scanned?limit=100${query}`),
+        api("/api/blocked").catch(() => []),
       ]);
       state.mailboxes = mailboxes || [];
       state.scanned = scanned || [];
+      state.blocked = blocked || [];
+      // Drop selections for messages no longer listed
+      const listed = new Set(state.scanned.map((s) => String(s.id)));
+      state.selected.forEach((id) => { if (!listed.has(id)) state.selected.delete(id); });
       renderMailboxes();
       renderScanned();
+      renderBlocked();
+      updateBulkBar();
       updateMonitorBadge();
     } catch (err) {
       if (!$("mailboxList").querySelector(".mailbox-card")) {
@@ -556,14 +572,14 @@
       box.innerHTML = `
         <div class="monitor-empty">
           <h3>No staff mailboxes connected yet</h3>
-          <p>Connect a Gmail inbox to start monitoring it. Mantra-X reads new mail with read-only access, scores every message with the ML baseline and rules, and sends only suspicious messages to the AI and VirusTotal layers.</p>
+          <p>Connect a Gmail inbox to start monitoring it. Mantra-X scores every message with the ML baseline and rules, sends only suspicious messages to the AI and VirusTotal layers, and lets you trash, mark spam or block suspicious senders right from the dashboard.</p>
           <a class="btn primary js-connect-gmail" href="/auth/google/start">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <span>Connect Gmail</span>
           </a>
           <div class="monitor-steps">
             <span>1 · Sign in with Google</span>
-            <span>2 · Allow read-only Gmail access</span>
+            <span>2 · Allow Gmail modify access (for trash / block)</span>
             <span>3 · Recent mail is scanned automatically</span>
           </div>
         </div>`;
@@ -639,20 +655,109 @@
     list.innerHTML = state.scanned.map((item) => {
       const v = VERDICTS[item.verdict] || VERDICTS.suspicious;
       const when = item.received_at || item.scanned_at;
+      const flagged = item.verdict === "phishing" || item.verdict === "suspicious";
+      const acted = Boolean(item.action_status);
+      const mb = state.mailboxes.find((m) => m.id === item.mailbox_id);
+      const canAct = mb ? Boolean(mb.can_act) : false;
+      const actions = flagged ? `
+          <div class="si-actions">
+            ${acted
+              ? `<span class="si-action-state">${esc(item.action_status)}</span>
+                 ${item.action_status === "trashed" ? `<button class="btn ghost small" type="button" data-action="untrash" data-scanact="${item.id}" title="Restore from Trash">Undo</button>` : ""}
+                 ${item.action_status === "spam" ? `<button class="btn ghost small" type="button" data-action="unspam" data-scanact="${item.id}" title="Move back to Inbox">Undo</button>` : ""}`
+              : `<button class="btn small" type="button" data-action="trash" data-scanact="${item.id}" ${canAct ? "" : "disabled title=\"Reconnect this mailbox to enable actions\""}>🗑 Trash</button>
+                 <button class="btn small" type="button" data-action="spam" data-scanact="${item.id}" ${canAct ? "" : "disabled title=\"Reconnect this mailbox to enable actions\""}>🚫 Spam</button>
+                 <button class="btn small danger" type="button" data-action="block" data-scanact="${item.id}" ${canAct ? "" : "disabled title=\"Reconnect this mailbox to enable actions\""}>⛔ Block</button>`}
+          </div>` : "";
       return `
-        <div class="scanned-item v-${esc(item.verdict)}" data-id="${item.id}" role="button" tabindex="0" title="Open full analysis">
+        <div class="scanned-item v-${esc(item.verdict)}${acted ? " is-acted" : ""}" data-id="${item.id}" role="button" tabindex="0" title="Open full analysis">
+          ${flagged && !acted ? `<input type="checkbox" class="si-check" data-select="${item.id}" ${state.selected.has(String(item.id)) ? "checked" : ""} aria-label="Select message" />` : ""}
           <span class="verdict-chip">${v.label}</span>
           <div class="si-main">
             <div class="si-subject">${esc(item.subject || "(no subject)")}</div>
             <div class="si-meta">${esc(item.sender || "unknown sender")} · ${esc(item.mailbox_email || "")} · ${esc(fmtDate(when))}</div>
             ${item.snippet ? `<div class="si-snippet">${esc(item.snippet)}</div>` : ""}
           </div>
+          ${actions}
           <div class="si-right">
             <span class="si-badge ${item.ai_used ? "ai" : ""}" title="${item.ai_used ? "AI analysis + VirusTotal ran on this message" : "Fast-path triage: ML baseline + rules only"}">${item.ai_used ? "AI + VT" : "Fast path"}</span>
             <div class="si-score"><b>${item.risk_score}</b><span>risk</span></div>
           </div>
         </div>`;
     }).join("");
+  }
+
+  function renderBlocked() {
+    const panel = $("blockedPanel");
+    if (!panel) return;
+    panel.classList.toggle("hidden", !state.blocked.length);
+    if (!state.blocked.length) return;
+    $("blockedList").innerHTML = state.blocked.map((b) => `
+      <div class="blocked-item">
+        <span aria-hidden="true">⛔</span>
+        <div class="b-main">
+          <div>${esc(b.sender_name ? `${b.sender_name} <${b.sender_email}>` : b.sender_email)}</div>
+          <div class="b-meta">Blocked ${esc(fmtDate(b.created_at))}${b.filter_id ? " · Gmail filter active" : " · Mantra-X blocklist"}</div>
+        </div>
+        <button class="btn ghost small" type="button" data-unblock="${b.id}">Unblock</button>
+      </div>`).join("");
+  }
+
+  function updateBulkBar() {
+    const bar = $("bulkBar");
+    if (!bar) return;
+    bar.classList.toggle("show", state.selected.size > 0);
+    $("bulkCount").textContent = `${state.selected.size} selected`;
+  }
+
+  const ACTION_LABELS = {
+    trash: "move to Trash", spam: "mark as spam", block: "BLOCK the sender (future mail is auto-trashed)",
+    untrash: "restore from Trash", unspam: "move back to the Inbox",
+  };
+
+  async function doScannedAction(id, action) {
+    const item = state.scanned.find((s) => String(s.id) === String(id));
+    const what = item ? `“${item.subject || "(no subject)"}” from ${item.sender || "this sender"}` : "this message";
+    if (!window.confirm(`Confirm: ${ACTION_LABELS[action] || action} for ${what}?`)) return;
+    try {
+      const res = await api(`/api/scanned/${id}/${action}`, { method: "POST" });
+      state.lastAction = res;
+      const undo = action === "trash" ? "untrash" : action === "spam" ? "unspam" : null;
+      showToast(
+        action === "block" ? `Sender blocked — message trashed, future mail auto-trashed.`
+          : action === "trash" ? "Moved to Trash."
+          : action === "spam" ? "Marked as spam."
+          : "Done.",
+        "success", undo ? 8000 : 3500,
+        undo ? { label: "Undo", fn: () => doScannedAction(id, undo) } : null,
+      );
+      state.selected.delete(String(id));
+      await loadMonitor();
+    } catch (err) {
+      showToast(err.message || "Action failed.", "error", 6000);
+    }
+  }
+
+  async function doBulkAction(action) {
+    const ids = [...state.selected].map(Number);
+    if (!ids.length) return;
+    if (!window.confirm(`Confirm: ${ACTION_LABELS[action]} for ${ids.length} selected message${ids.length === 1 ? "" : "s"}?`)) return;
+    try {
+      const res = await api("/api/scanned/actions/bulk", {
+        method: "POST", body: JSON.stringify({ ids, action }),
+      });
+      const failed = (res.results || []).filter((r) => r.error);
+      state.selected.clear();
+      showToast(
+        failed.length
+          ? `${ids.length - failed.length} done, ${failed.length} failed: ${failed[0].error}`
+          : `${ids.length} message${ids.length === 1 ? "" : "s"} processed.`,
+        failed.length ? "error" : "success", 6000,
+      );
+      await loadMonitor();
+    } catch (err) {
+      showToast(err.message || "Bulk action failed.", "error", 6000);
+    }
   }
 
   async function openScannedDetail(id) {
@@ -722,8 +827,45 @@
     });
 
     $("scannedList").addEventListener("click", (e) => {
+      const act = e.target.closest("[data-scanact]");
+      if (act) {
+        e.stopPropagation();
+        doScannedAction(act.dataset.scanact, act.dataset.action);
+        return;
+      }
+      if (e.target.closest(".si-check")) return; // checkbox toggle handled below
       const item = e.target.closest(".scanned-item");
       if (item) openScannedDetail(item.dataset.id);
+    });
+    $("scannedList").addEventListener("change", (e) => {
+      const box = e.target.closest("[data-select]");
+      if (!box) return;
+      if (box.checked) state.selected.add(box.dataset.select);
+      else state.selected.delete(box.dataset.select);
+      updateBulkBar();
+    });
+    $("bulkBar").addEventListener("click", (e) => {
+      const bulk = e.target.closest("[data-bulk]");
+      if (bulk) { doBulkAction(bulk.dataset.bulk); return; }
+      if (e.target.closest("#bulkClear")) {
+        state.selected.clear();
+        renderScanned();
+        updateBulkBar();
+      }
+    });
+    $("blockedList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-unblock]");
+      if (!btn) return;
+      const entry = state.blocked.find((b) => String(b.id) === btn.dataset.unblock);
+      const label = entry ? (entry.sender_name || entry.sender_email) : "this sender";
+      if (!window.confirm(`Unblock ${label}? Their future mail will be delivered normally again.`)) return;
+      try {
+        await api(`/api/blocked/${btn.dataset.unblock}`, { method: "DELETE" });
+        showToast("Sender unblocked.", "success");
+        await loadMonitor();
+      } catch (err) {
+        showToast(err.message || "Could not unblock.", "error", 6000);
+      }
     });
     $("scannedList").addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
