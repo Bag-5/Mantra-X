@@ -28,7 +28,7 @@ jobs:
             backend_script: packaging/build_backend.sh
             bundles: deb,appimage
             asset_glob: "**/*.deb"
-          - os: macos-13
+          - os: macos-14
             backend_script: packaging/build_backend.sh
             bundles: dmg
             asset_glob: "**/*.dmg"
