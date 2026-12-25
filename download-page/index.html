@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mantra-X — Hybrid Email Phishing Detection for Windows, Linux & macOS</title>
+<title>Mantra-X — Hybrid Email Phishing Detection for Windows & Linux</title>
 <meta name="description" content="Mantra-X combines a supervised ML baseline, LLM analysis and VirusTotal threat intelligence into one plain-English phishing verdict with a 0–100 risk score.">
 <link rel="icon" href="icon.png">
 <style>
@@ -41,6 +41,8 @@
   .os-btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;text-decoration:none;transition:.18s}
   .os-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
   .os-btn small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+  .os-btn.soon{opacity:.55;cursor:not-allowed;border-style:dashed}
+  .os-btn.soon small{color:#facc15}
   .os-btn.recommended{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 8px 26px #2dd4bf33}
   .os-btn.recommended::after{content:" · your system";color:var(--teal);font-size:11px}
   .meta{color:var(--muted);font-size:13px;margin-top:14px}
@@ -147,7 +149,7 @@
     <div class="os-row">
       <a class="os-btn" data-os="windows" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe" download>🪟 Windows<small>.exe installer · x64</small></a>
       <a class="os-btn" data-os="linux" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb" download>🐧 Linux<small>.deb package · x64</small></a>
-      <a class="os-btn" data-os="macos" href="https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-macos.dmg" download>🍎 macOS<small>.dmg · Apple Silicon/Intel</small></a>
+      <span class="os-btn soon" data-os="macos" aria-disabled="true">🍎 macOS<small>Coming soon · .dmg in the works</small></span>
     </div>
     <p class="meta">Free download · No Python required — everything is bundled · Source code on <a class="src" href="https://github.com/Bag-5/Mantra-X">GitHub</a></p>
   </div>
@@ -224,11 +226,11 @@
 (function () {
   // OS detection: highlight + retarget the main button
   var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
-  var os = /Win/i.test(ua) ? "windows" : (/Mac|Macintosh/i.test(ua) ? "macos" : (/Linux|X11/i.test(ua) ? "linux" : ""));
+  // macOS: coming soon — no asset yet, so Mac visitors keep the default button unretargeted
+  var os = /Win/i.test(ua) ? "windows" : (/Linux|X11/i.test(ua) ? "linux" : "");
   var assets = {
     windows: ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-Setup-1.0.1.exe", "Download for Windows", "Mantra-X-Setup-1.0.1.exe · Windows 10/11 · x64"],
-    linux:   ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb", "Download for Linux", "Mantra-X-1.0.1-linux-x64.deb · Debian/Ubuntu · x64"],
-    macos:   ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-macos.dmg", "Download for macOS", "Mantra-X-1.0.1-macos.dmg · Apple Silicon/Intel"]
+    linux:   ["https://github.com/Bag-5/Mantra-X/releases/latest/download/Mantra-X-1.0.1-linux-x64.deb", "Download for Linux", "Mantra-X-1.0.1-linux-x64.deb · Debian/Ubuntu · x64"]
   };
   if (os && assets[os]) {
     document.querySelectorAll('.os-btn[data-os="' + os + '"]').forEach(function (b) { b.classList.add("recommended"); });
