@@ -28,6 +28,7 @@
   .keyout{background:#0b1220;border:1px dashed var(--teal);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:13px;word-break:break-all;margin:10px 0}
   .muted{color:var(--muted);font-size:12.5px}
   .err{background:#3b1220;border:1px solid var(--red);color:#fecdd3;border-radius:10px;padding:12px;margin-bottom:16px}
+  .hidden{display:none!important}
   .pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
   .pill.on{color:var(--teal);border-color:var(--teal)} .pill.off{color:var(--red);border-color:var(--red)}
 </style>
@@ -35,9 +36,27 @@
 <body>
 <header>
   <h1>Mantra<span>-X</span> Admin</h1>
-  <span class="muted" id="who">Neon · Bag-5 · mantra-x</span>
+  <span><span class="muted" id="who">Neon · Bag-5 · mantra-x</span>
+  <button id="logoutBtn" class="ghost hidden" style="margin-left:10px">Sign out</button></span>
 </header>
 <main>
+  <div id="loginScreen" class="hidden" style="max-width:380px;margin:48px auto">
+    <section style="text-align:center;padding:28px 24px">
+      <div style="font-size:40px;margin-bottom:6px">🛡️</div>
+      <h2 style="font-size:20px">Sign in to Mantra-X Admin</h2>
+      <p class="muted" style="margin:0 0 18px">API clients · keys · usage — powered by Neon</p>
+      <div id="loginErr"></div>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:10px;text-align:left">
+        <label class="muted" for="loginUser">Username</label>
+        <input id="loginUser" required autocomplete="username" placeholder="Bag-5">
+        <label class="muted" for="loginPass">Password</label>
+        <input id="loginPass" required type="password" autocomplete="current-password" placeholder="••••••••">
+        <button type="submit" style="margin-top:8px;padding:11px">Sign in</button>
+      </form>
+      <p class="muted" style="margin-top:14px">Session lasts 7 days · HttpOnly cookie</p>
+    </section>
+  </div>
+  <div id="app" class="hidden">
   <div id="errbox"></div>
   <div class="grid">
     <div class="stat"><b id="stClients">–</b><span>API clients</span></div>
@@ -82,13 +101,14 @@
     <table><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead>
     <tbody id="auditBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table>
   </section>
+  </div>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 async function api(path, opts = {}) {
   const res = await fetch(path, { credentials: "same-origin", ...opts, headers: { "Content-Type": "application/json", ...(opts.headers || {}) } });
-  if (res.status === 401) { $("errbox").innerHTML = '<div class="err">Login required — reload and sign in with the admin credentials.</div>'; throw new Error("unauthorized"); }
+  if (res.status === 401) { showLogin(); throw new Error("unauthorized"); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
   return data;
@@ -163,6 +183,39 @@ document.addEventListener("click", async (e) => {
     }
   } catch (err) { $("errbox").innerHTML = '<div class="err">' + esc(err.message) + "</div>"; }
 });
+function showLogin(msg) {
+  $("loginScreen").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+  if (msg) $("loginErr").innerHTML = '<div class="err">' + esc(msg) + "</div>";
+  $("loginUser").focus();
+}
+function showApp() {
+  $("loginScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  $("loginErr").innerHTML = "";
+}
+const _load = load;
+load = async function () { await _load(); if (!$("loginScreen").classList.contains("hidden") && $("app").classList.contains("hidden") === false) {} };
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/admin/login", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: $("loginUser").value.trim(), password: $("loginPass").value }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { showLogin(data.detail || "Invalid username or password."); return; }
+  $("loginPass").value = "";
+  showApp();
+  await _load();
+});
+$("logoutBtn").addEventListener("click", async () => {
+  await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
+  showLogin("Signed out.");
+});
+showApp();
 load();
 </script>
 </body>

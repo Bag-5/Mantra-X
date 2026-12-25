@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -14,9 +14,36 @@ function safeEqual(a, b) {
   return ba.length === bb.length && timingSafeEqual(ba, bb);
 }
 
+function sessionSecret() {
+  const seed = process.env.MANTRAX_ADMIN_SESSION_SECRET || process.env.MANTRAX_ADMIN_PASSWORD || "mantra-x-admin";
+  return createHash("sha256").update("mantra-x-admin-session:" + seed).digest();
+}
+
+function makeSession(user) {
+  const payload = Buffer.from(JSON.stringify({ u: user, exp: Date.now() + 7 * 24 * 3600 * 1000 })).toString("base64url");
+  const sig = createHmac("sha256", sessionSecret()).update(payload).digest("base64url");
+  return `${payload}.${sig}`;
+}
+
+function sessionUser(req) {
+  const cookie = req.headers.get("cookie") || "";
+  const match = cookie.match(/(?:^|;\s*)mx_admin=([^;]+)/);
+  if (!match) return null;
+  const [payload, sig] = decodeURIComponent(match[1]).split(".");
+  if (!payload || !sig) return null;
+  const expected = createHmac("sha256", sessionSecret()).update(payload).digest("base64url");
+  if (!safeEqual(sig, expected)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf-8"));
+    return Date.now() < data.exp ? data.u : null;
+  } catch { return null; }
+}
+
 function adminUser(req) {
   const expectedUser = process.env.MANTRAX_ADMIN_USERNAME || "Bag-5";
   const expectedPass = process.env.MANTRAX_ADMIN_PASSWORD || "";
+  const fromCookie = sessionUser(req);
+  if (fromCookie && safeEqual(fromCookie, expectedUser)) return fromCookie;
   const header = req.headers.get("authorization") || "";
   let user = "";
   if (header.toLowerCase().startsWith("basic ")) {
@@ -31,6 +58,21 @@ function adminUser(req) {
 export default async (req) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/admin/, "") || "/";
+
+  // Login / logout (no session required)
+  if (req.method === "POST" && path === "/login") {
+    const body = await req.json().catch(() => ({}));
+    const expectedUser = process.env.MANTRAX_ADMIN_USERNAME || "Bag-5";
+    const expectedPass = process.env.MANTRAX_ADMIN_PASSWORD || "";
+    const ok = expectedPass && safeEqual(body.username || "", expectedUser) && safeEqual(body.password || "", expectedPass);
+    if (!ok) return json({ detail: "Invalid username or password." }, 401);
+    const cookie = `mx_admin=${encodeURIComponent(makeSession(expectedUser))}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${7 * 24 * 3600}`;
+    return json({ ok: true, username: expectedUser }, 200, { "set-cookie": cookie });
+  }
+  if (req.method === "POST" && path === "/logout") {
+    return json({ ok: true }, 200, { "set-cookie": "mx_admin=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0" });
+  }
+
   const actor = adminUser(req);
   if (!actor) {
     return json({ detail: "Admin login required." }, 401, {
