@@ -75,9 +75,9 @@ export default async (req) => {
 
   const actor = adminUser(req);
   if (!actor) {
-    return json({ detail: "Admin login required." }, 401, {
-      "www-authenticate": 'Basic realm="Mantra-X Admin"',
-    });
+    // No WWW-Authenticate header: the browser would pop its native Basic
+    // prompt over our own login page. The SPA shows the login screen on 401.
+    return json({ detail: "Admin login required." }, 401);
   }
   if (!process.env.MANTRAX_DATABASE_URL) {
     return json({ detail: "MANTRAX_DATABASE_URL is not set on this Netlify site." }, 503);

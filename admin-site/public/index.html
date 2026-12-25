@@ -40,7 +40,7 @@
   <button id="logoutBtn" class="ghost hidden" style="margin-left:10px">Sign out</button></span>
 </header>
 <main>
-  <div id="loginScreen" class="hidden" style="max-width:380px;margin:48px auto">
+  <div id="loginScreen" style="max-width:380px;margin:48px auto">
     <section style="text-align:center;padding:28px 24px">
       <div style="font-size:40px;margin-bottom:6px">🛡️</div>
       <h2 style="font-size:20px">Sign in to Mantra-X Admin</h2>
@@ -119,6 +119,7 @@ async function load() {
     const [ov, clients, keys, audit] = await Promise.all([
       api("/api/admin/overview"), api("/api/admin/clients"), api("/api/admin/keys"), api("/api/admin/audit?limit=30"),
     ]);
+    showApp();
     $("who").textContent = "Signed in as " + ov.actor + " · Neon mantra-x (Bag-5)";
     $("stClients").textContent = ov.clients;
     $("stActive").textContent = ov.active_clients;
@@ -215,7 +216,6 @@ $("logoutBtn").addEventListener("click", async () => {
   await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
   showLogin("Signed out.");
 });
-showApp();
 load();
 </script>
 </body>
