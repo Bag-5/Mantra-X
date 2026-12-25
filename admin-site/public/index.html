@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantra-X Admin</title>
+<style>
+  :root{--bg:#0f172a;--card:#111c33;--line:#1e2a45;--teal:#2dd4bf;--text:#e2e8f0;--muted:#94a3b8;--red:#fb7185}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:20px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  h1{margin:0;font-size:22px} h1 span{color:var(--teal)}
+  main{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{font-size:28px;color:var(--teal);display:block}
+  .stat span{color:var(--muted);font-size:12.5px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  h2{margin:0 0 12px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  input,select{background:#0b1220;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
+  button{background:var(--teal);color:#04201c;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  button.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+  form.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .keyout{background:#0b1220;border:1px dashed var(--teal);border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:13px;word-break:break-all;margin:10px 0}
+  .muted{color:var(--muted);font-size:12.5px}
+  .err{background:#3b1220;border:1px solid var(--red);color:#fecdd3;border-radius:10px;padding:12px;margin-bottom:16px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
+  .pill.on{color:var(--teal);border-color:var(--teal)} .pill.off{color:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mantra<span>-X</span> Admin</h1>
+  <span class="muted" id="who">Neon · Bag-5 · mantra-x</span>
+</header>
+<main>
+  <div id="errbox"></div>
+  <div class="grid">
+    <div class="stat"><b id="stClients">–</b><span>API clients</span></div>
+    <div class="stat"><b id="stActive">–</b><span>Active clients</span></div>
+    <div class="stat"><b id="stCalls">–</b><span>API calls · 30 days</span></div>
+    <div class="stat"><b id="stScans">–</b><span>Scans served</span></div>
+  </div>
+
+  <section>
+    <h2>Clients</h2>
+    <form class="row" id="clientForm">
+      <input required name="name" placeholder="Client / platform name" size="26">
+      <input name="contact_email" placeholder="contact@email.com" size="24" type="email">
+      <select name="tier"><option value="free">free</option><option value="pro">pro</option><option value="enterprise">enterprise</option></select>
+      <input name="monthly_quota" type="number" min="0" value="1000" title="Monthly quota (calls)">
+      <button type="submit">Create client</button>
+    </form>
+    <div id="clientKeyOut"></div>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Tier</th><th>Quota/mo</th><th>Calls this month</th><th>Keys</th><th>Status</th><th></th><th></th></tr></thead>
+    <tbody id="clientsBody"><tr><td colspan="9" class="muted">Loading…</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>API keys</h2>
+    <p class="muted">Keys are shown <b>once</b> at creation and stored hashed in Neon. Revoked keys stop working immediately.</p>
+    <table><thead><tr><th>ID</th><th>Client</th><th>Prefix</th><th>Label</th><th>Active</th><th>Last used</th><th>Created</th><th></th></tr></thead>
+    <tbody id="keysBody"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Usage — last 30 days</h2>
+    <div id="usageBox" class="muted">No usage yet. (The public API on PythonAnywhere starts metering in step 3.)</div>
+  </section>
+
+  <section>
+    <h2>Recent scans</h2>
+    <div id="scansBox" class="muted">No scans served via API yet.</div>
+  </section>
+
+  <section>
+    <h2>Admin audit log</h2>
+    <table><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody id="auditBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+async function api(path, opts = {}) {
+  const res = await fetch(path, { credentials: "same-origin", ...opts, headers: { "Content-Type": "application/json", ...(opts.headers || {}) } });
+  if (res.status === 401) { $("errbox").innerHTML = '<div class="err">Login required — reload and sign in with the admin credentials.</div>'; throw new Error("unauthorized"); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+  return data;
+}
+const fmt = (s) => s ? new Date(s).toLocaleString() : "—";
+async function load() {
+  try {
+    const [ov, clients, keys, audit] = await Promise.all([
+      api("/api/admin/overview"), api("/api/admin/clients"), api("/api/admin/keys"), api("/api/admin/audit?limit=30"),
+    ]);
+    $("who").textContent = "Signed in as " + ov.actor + " · Neon mantra-x (Bag-5)";
+    $("stClients").textContent = ov.clients;
+    $("stActive").textContent = ov.active_clients;
+    $("stCalls").textContent = ov.usage_30d.total_calls;
+    $("stScans").textContent = (ov.recent_scans || []).length ? ov.recent_scans.length + "+" : 0;
+    $("clientsBody").innerHTML = clients.length ? clients.map((c) => `
+      <tr><td>${c.id}</td><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.contact_email || "")}</span></td>
+      <td>${esc(c.tier)}</td><td>${c.monthly_quota}</td><td>${c.calls_this_month}</td><td>${c.key_count}</td>
+      <td><span class="pill ${c.active ? "on" : "off"}">${c.active ? "active" : "disabled"}</span></td>
+      <td><button class="ghost" data-newkey="${c.id}">New key</button></td>
+      <td><button class="${c.active ? "danger" : "ghost"}" data-toggle="${c.id}" data-active="${c.active ? "0" : "1"}">${c.active ? "Disable" : "Enable"}</button></td></tr>`).join("")
+      : '<tr><td colspan="9" class="muted">No clients yet — create the first one above.</td></tr>';
+    const clientName = Object.fromEntries(clients.map((c) => [c.id, c.name]));
+    $("keysBody").innerHTML = keys.length ? keys.map((k) => `
+      <tr><td>${k.id}</td><td>${esc(clientName[k.client_id] || k.client_id)}</td><td><code>${esc(k.key_prefix)}…</code></td>
+      <td>${esc(k.label)}</td><td><span class="pill ${k.active ? "on" : "off"}">${k.active ? "active" : "revoked"}</span></td>
+      <td>${fmt(k.last_used_at)}</td><td>${fmt(k.created_at)}</td>
+      <td>${k.active ? `<button class="danger" data-revoke="${k.id}">Revoke</button>` : ""}</td></tr>`).join("")
+      : '<tr><td colspan="8" class="muted">No API keys yet.</td></tr>';
+    const byDay = ov.usage_30d.by_day || [];
+    $("usageBox").innerHTML = byDay.length
+      ? "<table><thead><tr><th>Day</th><th>Calls</th></tr></thead><tbody>" + byDay.map((d) => `<tr><td>${esc(d.day)}</td><td>${d.calls}</td></tr>`).join("") + "</tbody></table>"
+      : "No usage yet. (The public API on PythonAnywhere starts metering in step 3.)";
+    $("scansBox").innerHTML = (ov.recent_scans || []).length
+      ? "<table><thead><tr><th>When</th><th>Sender</th><th>Subject</th><th>Verdict</th><th>Risk</th></tr></thead><tbody>"
+        + ov.recent_scans.map((s) => `<tr><td>${fmt(s.created_at)}</td><td>${esc(s.sender)}</td><td>${esc(s.subject)}</td><td>${esc(s.verdict)}</td><td>${s.risk_score}</td></tr>`).join("")
+        + "</tbody></table>" : "No scans served via API yet.";
+    $("auditBody").innerHTML = audit.length ? audit.map((a) => `<tr><td>${fmt(a.created_at)}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join("")
+      : '<tr><td colspan="4" class="muted">No admin actions yet.</td></tr>';
+  } catch (e) {
+    if (e.message !== "unauthorized") $("errbox").innerHTML = '<div class="err">' + esc(e.message) + "</div>";
+  }
+}
+$("clientForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  try {
+    await api("/api/admin/clients", { method: "POST", body: JSON.stringify({
+      name: fd.get("name"), contact_email: fd.get("contact_email"), tier: fd.get("tier"), monthly_quota: Number(fd.get("monthly_quota") || 1000),
+    })});
+    e.target.reset(); e.target.monthly_quota.value = 1000;
+    await load();
+  } catch (err) { $("errbox").innerHTML = '<div class="err">' + esc(err.message) + "</div>"; }
+});
+document.addEventListener("click", async (e) => {
+  const nk = e.target.closest("[data-newkey]");
+  const tg = e.target.closest("[data-toggle]");
+  const rv = e.target.closest("[data-revoke]");
+  try {
+    if (nk) {
+      const label = prompt("Label for this key (optional):", "") || "";
+      const res = await api(`/api/admin/clients/${nk.dataset.newkey}/keys`, { method: "POST", body: JSON.stringify({ label }) });
+      $("clientKeyOut").innerHTML = '<div class="keyout"><b>New API key — copy it now, it will not be shown again:</b><br>' + esc(res.api_key) + "</div>";
+      await load();
+    } else if (tg) {
+      await api(`/api/admin/clients/${tg.dataset.toggle}/active`, { method: "POST", body: JSON.stringify({ active: tg.dataset.active === "1" }) });
+      await load();
+    } else if (rv) {
+      if (!confirm("Revoke this API key? Clients using it will be cut off immediately.")) return;
+      await api(`/api/admin/keys/${rv.dataset.revoke}/revoke`, { method: "POST" });
+      await load();
+    }
+  } catch (err) { $("errbox").innerHTML = '<div class="err">' + esc(err.message) + "</div>"; }
+});
+load();
+</script>
+</body>
+</html>

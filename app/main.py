@@ -1,16 +1,18 @@
 """Mantra-X FastAPI application: routes, pipeline orchestration and static UI hosting."""
 from __future__ import annotations
 
+import base64
 import logging
+import secrets
 from contextlib import asynccontextmanager
 from typing import Any
 from urllib.parse import urlencode
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import db, gmail_client, google_oauth, ml_baseline, pipeline, scanner, threat_intel
+from . import admin_neon, db, gmail_client, google_oauth, ml_baseline, pipeline, scanner, threat_intel
 from .config import ENV_FILE, env_settings_view, settings, update_env_settings
 from .samples import SAMPLES
 from .schemas import (
@@ -59,6 +61,132 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 @app.get("/", include_in_schema=False)
 async def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/admin", include_in_schema=False)
+async def admin_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "admin.html")
+
+
+def _require_admin(request: Request) -> str:
+    """HTTP Basic admin auth (MANTRAX_ADMIN_USERNAME / MANTRAX_ADMIN_PASSWORD)."""
+    if not settings.admin_password:
+        raise HTTPException(
+            status_code=503,
+            detail="Admin password is not set. Add MANTRAX_ADMIN_PASSWORD in the Settings tab.",
+        )
+    header = request.headers.get("Authorization", "")
+    username = ""
+    password = ""
+    if header.lower().startswith("basic "):
+        try:
+            decoded = base64.b64decode(header[6:]).decode("utf-8", "replace")
+            username, _, password = decoded.partition(":")
+        except Exception:
+            pass
+    ok = secrets.compare_digest(username, settings.admin_username) and \
+        secrets.compare_digest(password, settings.admin_password)
+    if not ok:
+        raise HTTPException(
+            status_code=401, detail="Admin login required.",
+            headers={"WWW-Authenticate": 'Basic realm="Mantra-X Admin"'},
+        )
+    return username
+
+
+def _admin_call(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except admin_neon.AdminNeonError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Admin Neon call failed")
+        raise HTTPException(status_code=502, detail=f"Neon error: {exc}") from exc
+
+
+@app.get("/api/admin/overview")
+async def admin_overview(request: Request) -> dict[str, Any]:
+    actor = _require_admin(request)
+    _admin_call(admin_neon.ping)
+    clients = _admin_call(admin_neon.list_clients)
+    return {
+        "actor": actor,
+        "clients": len(clients),
+        "active_clients": sum(1 for c in clients if c.get("active")),
+        "usage_30d": _admin_call(admin_neon.usage_summary, None, 30),
+        "recent_scans": _admin_call(admin_neon.recent_scans, 20),
+    }
+
+
+@app.get("/api/admin/clients")
+async def admin_clients(request: Request) -> list[dict[str, Any]]:
+    _require_admin(request)
+    return _admin_call(admin_neon.list_clients)
+
+
+@app.post("/api/admin/clients")
+async def admin_create_client(request: Request, payload: dict[str, Any]) -> dict[str, Any]:
+    actor = _require_admin(request)
+    name = str(payload.get("name") or "").strip()
+    if not name:
+        raise HTTPException(status_code=422, detail="Client name is required.")
+    client = _admin_call(
+        admin_neon.create_client, name,
+        str(payload.get("contact_email") or ""), str(payload.get("tier") or "free"),
+        int(payload.get("monthly_quota") or 1000))
+    _admin_call(admin_neon.audit, actor, "client.create", f"{name} (id={client.get('id')})")
+    return client
+
+
+@app.post("/api/admin/clients/{client_id}/active")
+async def admin_client_active(request: Request, client_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+    actor = _require_admin(request)
+    active = bool(payload.get("active", True))
+    _admin_call(admin_neon.set_client_active, client_id, active)
+    _admin_call(admin_neon.audit, actor, "client.set_active", f"id={client_id} active={active}")
+    return {"client_id": client_id, "active": active}
+
+
+@app.get("/api/admin/keys")
+async def admin_keys(request: Request, client_id: int | None = Query(default=None)) -> list[dict[str, Any]]:
+    _require_admin(request)
+    return _admin_call(admin_neon.list_keys, client_id)
+
+
+@app.post("/api/admin/clients/{client_id}/keys")
+async def admin_create_key(request: Request, client_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+    actor = _require_admin(request)
+    plaintext, row = _admin_call(
+        admin_neon.create_api_key, client_id, str(payload.get("label") or ""))
+    _admin_call(admin_neon.audit, actor, "key.create", f"client={client_id} key={row.get('key_prefix')}")
+    return {"api_key": plaintext, "key": row}
+
+
+@app.post("/api/admin/keys/{key_id}/revoke")
+async def admin_revoke_key(request: Request, key_id: int) -> dict[str, Any]:
+    actor = _require_admin(request)
+    _admin_call(admin_neon.revoke_key, key_id)
+    _admin_call(admin_neon.audit, actor, "key.revoke", f"id={key_id}")
+    return {"revoked": key_id}
+
+
+@app.get("/api/admin/usage")
+async def admin_usage(request: Request, client_id: int | None = Query(default=None),
+                      days: int = Query(default=30, ge=1, le=365)) -> dict[str, Any]:
+    _require_admin(request)
+    return _admin_call(admin_neon.usage_summary, client_id, days)
+
+
+@app.get("/api/admin/scans")
+async def admin_scans(request: Request, limit: int = Query(default=50, ge=1, le=200)) -> list[dict[str, Any]]:
+    _require_admin(request)
+    return _admin_call(admin_neon.recent_scans, limit)
+
+
+@app.get("/api/admin/audit")
+async def admin_audit(request: Request, limit: int = Query(default=50, ge=1, le=200)) -> list[dict[str, Any]]:
+    _require_admin(request)
+    return _admin_call(admin_neon.list_audit, limit)
 
 
 # ---------------------------------------------------------------------------

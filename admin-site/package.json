@@ -1,0 +1,9 @@
+{
+  "name": "mantra-x-admin",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}

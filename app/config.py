@@ -122,6 +122,11 @@ class Settings:
     # Messages at or above this ML phishing probability always get the AI + VirusTotal layers.
     gmail_ai_ml_threshold: float = _env_float("GMAIL_AI_ML_THRESHOLD", 0.30)
 
+    # Admin console + Neon (API clients/keys/usage). Password never in repo.
+    admin_username: str = _env("MANTRAX_ADMIN_USERNAME", "Bag-5")
+    admin_password: str = _env("MANTRAX_ADMIN_PASSWORD")
+    mantra_database_url: str = _env("MANTRAX_DATABASE_URL")
+
     # Storage and model artefacts
     database_path: Path = (
         Path(p) if Path(p := _env("DATABASE_PATH", "data/mantra_x.db")).is_absolute()
@@ -174,8 +179,11 @@ EDITABLE_ENV: dict[str, tuple[str, str]] = {
     "GMAIL_INITIAL_LOOKBACK_DAYS": ("gmail_initial_lookback_days", "int"),
     "GMAIL_MAX_MESSAGES_PER_SCAN": ("gmail_max_messages_per_scan", "int"),
     "GMAIL_AI_ML_THRESHOLD": ("gmail_ai_ml_threshold", "float"),
+    "MANTRAX_ADMIN_USERNAME": ("admin_username", "str"),
+    "MANTRAX_ADMIN_PASSWORD": ("admin_password", "str"),
+    "MANTRAX_DATABASE_URL": ("mantra_database_url", "str"),
 }
-SECRET_ENV_KEYS = {"OPENROUTER_API_KEY", "VIRUSTOTAL_API_KEY", "GOOGLE_CLIENT_SECRET", "TOKEN_ENCRYPTION_KEY"}
+SECRET_ENV_KEYS = {"OPENROUTER_API_KEY", "VIRUSTOTAL_API_KEY", "GOOGLE_CLIENT_SECRET", "TOKEN_ENCRYPTION_KEY", "MANTRAX_ADMIN_PASSWORD", "MANTRAX_DATABASE_URL"}
 
 
 def _coerce(kind: str, value: str):
